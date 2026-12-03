@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AquaBPNN — Klasifikasi Kelayakan Air Minum (BPNN)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .tab-btn.active {
+      background-color: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-600 flex items-center justify-center text-white shadow-md">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.25C12 3.25 6 10.25 6 14.5a6 6 0 1012 0c0-4.25-6-11.25-6-11.25z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">AquaBPNN</h1>
+          <p class="text-xs text-slate-500">Aplikasi Klasifikasi Kelayakan Air Minum • Backpropagation Neural Network</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex flex-wrap gap-2" id="navTabs">
+        <button data-tab="predict" class="tab-btn active px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          Prediksi Air
+        </button>
+        <button data-tab="model" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          Arsitektur & Eksperimen
+        </button>
+        <button data-tab="eda" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          Data & Preprocessing
+        </button>
+        <button data-tab="references" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          Referensi Fitur
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1">
+
+    <!-- TAB 1: PREDIKSI -->
+    <section id="tab-predict" class="tab-panel space-y-6">
+      <!-- Top Summary Banner -->
+      <div class="bg-gradient-to-r from-sky-600 to-cyan-700 rounded-2xl p-6 text-white shadow-lg flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20 backdrop-blur">
+            Klasifikasi Biner • Water Potability
+          </span>
+          <h2 class="text-2xl font-bold mt-2">Uji Kelayakan Air Minum secara Instan</h2>
+          <p class="text-sky-100 text-sm mt-1 max-w-2xl">
+            Masukkan 9 parameter kualitas air di bawah ini. Data otomatis melalui imputasi median, IQR clipping, dan StandardScaler sebelum diproses oleh model BPNN terbaik.
+          </p>
+        </div>
+        <div class="bg-white/10 backdrop-blur rounded-xl px-4 py-3 text-sm shrink-0 border border-white/15">
+          <div class="text-sky-100 text-xs">Model Aktif</div>
+          <div id="bannerModelName" class="font-bold text-base">Memuat...</div>
+          <div id="bannerModelMetrics" class="text-xs text-sky-100 mt-0.5">-</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Input Form -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Input 9 Parameter Air</h3>
+              <p class="text-xs text-slate-500">Gunakan tombol sampel di bawah untuk simulasi cepat dari data uji.</p>
+            </div>
+            <button type="button" id="btnResetMedian" class="text-xs font-semibold text-sky-700 hover:text-sky-900 bg-sky-50 hover:bg-sky-100 px-3 py-1.5 rounded-lg transition">
+              Isi Nilai Median
+            </button>
+          </div>
+
+          <!-- Sample Preset Buttons -->
+          <div id="sampleButtons" class="flex flex-wrap gap-2 mb-5"></div>
+
+          <form id="predictForm" class="space-y-5">
+            <div id="featureInputsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+              <!-- Generated dynamically by app.js -->
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button type="submit" id="btnSubmitPredict" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-sky-600 hover:bg-sky-700 text-white font-semibold px-6 py-3 rounded-xl shadow-md shadow-sky-600/20 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                Prediksi dengan BPNN
+              </button>
+              <button type="button" id="btnClearForm" class="px-4 py-3 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-medium transition">
+                Kosongkan
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Prediction Result Panel -->
+        <div class="lg:col-span-5 space-y-6">
+          <!-- Empty State -->
+          <div id="resultEmpty" class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
+            <div class="w-14 h-14 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mx-auto mb-3">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+            </div>
+            <h4 class="font-bold text-slate-800">Belum Ada Hasil Prediksi</h4>
+            <p class="text-sm text-slate-500 mt-1">
+              Pilih salah satu sampel uji atau masukkan nilai parameter air lalu klik <strong>Prediksi dengan BPNN</strong>.
+            </p>
+          </div>
+
+          <!-- Active Result Card -->
+          <div id="resultCard" class="hidden space-y-5">
+            <div id="resultStatusBox" class="rounded-2xl p-6 border shadow-sm">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider opacity-75">Hasil Klasifikasi BPNN</span>
+                  <h3 id="resultLabel" class="text-2xl font-extrabold mt-1">-</h3>
+                </div>
+                <span id="resultBadge" class="px-3 py-1 rounded-full text-xs font-bold">-</span>
+              </div>
+
+              <!-- Probability Bar -->
+              <div class="mt-5 space-y-2">
+                <div class="flex justify-between text-xs font-semibold">
+                  <span>Probabilitas Layak Minum (1)</span>
+                  <span id="probPotableText">0%</span>
+                </div>
+                <div class="w-full h-3 bg-white/70 rounded-full overflow-hidden border border-black/5">
+                  <div id="probBar" class="h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <div class="flex justify-between text-xs opacity-80">
+                  <span>Tidak Layak (0): <strong id="probNotPotableText">0%</strong></span>
+                  <span>Keyakinan: <strong id="confidenceLevelText">-</strong></span>
+                </div>
+              </div>
+
+              <!-- Preprocessing notices -->
+              <div id="prepNotices" class="hidden mt-4 pt-3 border-t border-black/10 text-xs space-y-1"></div>
+            </div>
+
+            <!-- Local Feature Sensitivity Chart -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <h4 class="font-bold text-slate-900 text-sm">Kontribusi Fitur pada Prediksi Ini</h4>
+              <p class="text-xs text-slate-500 mb-3">Estimasi sensitivitas lokal BPNN (hijau mendorong ke Layak Minum, merah ke Tidak Layak).</p>
+              <div class="h-56">
+                <canvas id="sensitivityChart"></canvas>
+              </div>
+            </div>
+
+            <!-- WHO Check Table -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <h4 class="font-bold text-slate-900 text-sm mb-3">Cek Parameter terhadap Acuan Ideal (WHO)</h4>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs">
+                  <thead>
+                    <tr class="text-left text-slate-500 border-b border-slate-100">
+                      <th class="pb-2">Parameter</th>
+                      <th class="pb-2">Nilai</th>
+                      <th class="pb-2">Acuan</th>
+                      <th class="pb-2 text-right">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="whoCheckBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ARSITEKTUR & EKSPERIMEN BPNN -->
+    <section id="tab-model" class="tab-panel hidden space-y-6">
+      <!-- Architecture Overview -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Arsitektur Backpropagation Neural Network (Model Terbaik)</h2>
+            <p id="bestModelDesc" class="text-sm text-slate-500 mt-0.5">-</p>
+          </div>
+          <span id="bestModelBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 w-fit">
+            Model Terbaik
+          </span>
+        </div>
+
+        <!-- Visual Neural Network Diagram -->
+        <div id="nnDiagram" class="bg-slate-50 rounded-xl border border-slate-200 p-5 overflow-x-auto mb-6"></div>
+
+        <!-- Hyperparameter Grid -->
+        <div id="hyperparamCards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+      </div>
+
+      <!-- Experiment Comparison Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <h3 class="text-lg font-bold text-slate-900 mb-1">Perbandingan 4 Eksperimen Konfigurasi BPNN</h3>
+        <p class="text-xs text-slate-500 mb-4" id="selectionCriterionText">-</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-xs uppercase text-slate-500 bg-slate-50 border-y border-slate-200">
+                <th class="py-3 px-3">Eksperimen</th>
+                <th class="py-3 px-3">Hidden Layer</th>
+                <th class="py-3 px-3">Aktivasi</th>
+                <th class="py-3 px-3">LR / Batch</th>
+                <th class="py-3 px-3">Best Epoch</th>
+                <th class="py-3 px-3">Test Acc</th>
+                <th class="py-3 px-3">Test Prec</th>
+                <th class="py-3 px-3">Test Rec</th>
+                <th class="py-3 px-3">Test F1</th>
+                <th class="py-3 px-3">Test AUC</th>
+              </tr>
+            </thead>
+            <tbody id="experimentsTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive Training Curves + Confusion Matrix -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Kurva Pelatihan (Loss & Akurasi per Epoch)</h3>
+              <p class="text-xs text-slate-500">Pilih model untuk melihat proses konvergensi backpropagation.</p>
+            </div>
+            <select id="expSelector" class="text-sm border border-slate-300 rounded-lg px-3 py-1.5 bg-white font-medium"></select>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="h-60">
+              <canvas id="lossChart"></canvas>
+            </div>
+            <div class="h-60">
+              <canvas id="accChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Confusion Matrix (Test Set)</h3>
+            <p class="text-xs text-slate-500 mb-4" id="cmModelTitle">-</p>
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <div class="rounded-xl bg-sky-50 border border-sky-200 p-4">
+                <div class="text-xs font-semibold text-sky-700">True Negative (TN)</div>
+                <div id="cmTN" class="text-3xl font-extrabold text-sky-900 mt-1">0</div>
+                <div class="text-[11px] text-slate-500 mt-1">Aktual 0 • Prediksi 0</div>
+              </div>
+              <div class="rounded-xl bg-amber-50 border border-amber-200 p-4">
+                <div class="text-xs font-semibold text-amber-700">False Positive (FP)</div>
+                <div id="cmFP" class="text-3xl font-extrabold text-amber-900 mt-1">0</div>
+                <div class="text-[11px] text-slate-500 mt-1">Aktual 0 • Prediksi 1</div>
+              </div>
+              <div class="rounded-xl bg-rose-50 border border-rose-200 p-4">
+                <div class="text-xs font-semibold text-rose-700">False Negative (FN)</div>
+                <div id="cmFN" class="text-3xl font-extrabold text-rose-900 mt-1">0</div>
+                <div class="text-[11px] text-slate-500 mt-1">Aktual 1 • Prediksi 0</div>
+              </div>
+              <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4">
+                <div class="text-xs font-semibold text-emerald-700">True Positive (TP)</div>
+                <div id="cmTP" class="text-3xl font-extrabold text-emerald-900 mt-1">0</div>
+                <div class="text-[11px] text-slate-500 mt-1">Aktual 1 • Prediksi 1</div>
+              </div>
+            </div>
+          </div>
+          <div id="cmMetricsFooter" class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-600 grid grid-cols-2 gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: DATA & PREPROCESSING -->
+    <section id="tab-eda" class="tab-panel hidden space-y-6">
+      <div id="datasetStatsCards" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- Visualisasi dari output_preprocessing -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="font-bold text-slate-900 text-sm mb-3">Distribusi Kelas Target (Potability)</h3>
+          <img src="/preprocessing-assets/distribusi_target.png" alt="Distribusi Target" class="w-full rounded-lg border border-slate-100" />
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="font-bold text-slate-900 text-sm mb-3">Matriks Korelasi Fitur</h3>
+          <img src="/preprocessing-assets/korelasi.png" alt="Korelasi Fitur" class="w-full rounded-lg border border-slate-100" />
+        </div>
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="font-bold text-slate-900 text-sm mb-3">Boxplot Sebelum Penanganan Outlier</h3>
+          <img src="/preprocessing-assets/boxplot_sebelum.png" alt="Boxplot Sebelum" class="w-full rounded-lg border border-slate-100" />
+        </div>
+      </div>
+
+      <!-- Laporan Missing Value & Outlier -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="font-bold text-slate-900 text-sm mb-1">Laporan Missing Value (Sebelum Imputasi Median)</h3>
+          <p class="text-xs text-slate-500 mb-3">Sumber: <code>output_preprocessing/missing_value_sebelum.csv</code></p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+              <thead>
+                <tr class="text-left text-slate-500 border-b border-slate-200">
+                  <th class="py-2">Fitur</th>
+                  <th class="py-2">Jumlah Missing</th>
+                  <th class="py-2">Persentase</th>
+                </tr>
+              </thead>
+              <tbody id="missingTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="font-bold text-slate-900 text-sm mb-1">Laporan Outlier (Metode IQR Clipping)</h3>
+          <p class="text-xs text-slate-500 mb-3">Sumber: <code>output_preprocessing/outlier_report.csv</code></p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+              <thead>
+                <tr class="text-left text-slate-500 border-b border-slate-200">
+                  <th class="py-2">Fitur</th>
+                  <th class="py-2">Batas Bawah</th>
+                  <th class="py-2">Batas Atas</th>
+                  <th class="py-2">Outlier Train</th>
+                </tr>
+              </thead>
+              <tbody id="outlierTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: REFERENSI FITUR & JURNAL OPEN ACCESS -->
+    <section id="tab-references" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <h2 class="text-xl font-bold text-slate-900">Penjelasan & Referensi Setiap Fitur Input</h2>
+        <p class="text-sm text-slate-500 mt-1 mb-5">
+          Sesuai ketentuan Tugas Project 3, setiap fitur kualitas air minum yang digunakan memiliki dasar ilmiah dan standar baku mutu publik (WHO IRIS & US EPA — dapat diakses gratis tanpa login).
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-xs uppercase text-slate-500 bg-slate-50 border-y border-slate-200">
+                <th class="py-3 px-3">Fitur</th>
+                <th class="py-3 px-3">Satuan</th>
+                <th class="py-3 px-3">Rentang Ideal</th>
+                <th class="py-3 px-3">Median Data</th>
+                <th class="py-3 px-3">Deskripsi & Referensi Pendukung (Open Access)</th>
+              </tr>
+            </thead>
+            <tbody id="referencesTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Open Access Journals & Documents -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Jurnal & Dokumen Referensi (Open Access)</h2>
+            <p class="text-sm text-slate-500 mt-0.5">
+              Seluruh tautan di bawah bersifat publik dan dapat dibuka gratis tanpa login institusi atau langganan.
+            </p>
+          </div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 w-fit">
+            100% Public & Open Access
+          </span>
+        </div>
+        <div id="openAccessRefsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    Tugas Project 3 Mata Kuliah Data Sains • Klasifikasi Biner Kualitas Air Minum dengan Backpropagation Neural Network (FastAPI + TailwindCSS)
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
