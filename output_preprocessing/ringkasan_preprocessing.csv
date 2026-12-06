@@ -1,0 +1,8 @@
+tahap,jumlah_baris,jumlah_kolom,keterangan
+Data awal (file CSV),3276,10,1434 sel kosong pada 1265 baris
+Hapus duplikat,3276,10,0 baris duplikat dihapus
+Split Train / Validasi / Test,3276,10,2292 / 492 / 492 baris (stratified 70/15/15)
+Imputasi missing value (median train),3276,10,"1434 sel diisi, 0 baris dihapus"
+Outlier (IQR clipping),3276,10,"743 sel dipotong ke batas IQR, 0 baris dihapus"
+Standardisasi (Z-score),3276,10,"Semua nilai fitur diubah skalanya, jumlah baris tetap"
+DATA AKHIR,3276,10,Baris dihapus total = 0
