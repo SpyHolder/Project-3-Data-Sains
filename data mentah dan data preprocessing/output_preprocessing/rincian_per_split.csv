@@ -1,0 +1,4 @@
+split,baris_sebelum,baris_sesudah,missing_sebelum,missing_sesudah,sel_diimputasi,sel_outlier_dipotong,kelas_0,kelas_1
+Train,2292,2292,1012,0,1012,520,1398,894
+Validasi,492,492,203,0,203,115,300,192
+Test,492,492,219,0,219,108,300,192
