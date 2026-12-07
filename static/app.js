@@ -1,10 +1,15 @@
-// AquaBPNN Frontend Logic (FastAPI + TailwindCSS + Chart.js)
+// AquaBPNN Frontend Logic — 2 Skenario Outlier (FastAPI + TailwindCSS + Chart.js)
 
 let modelInfoData = null;
 let demoSamples = [];
+let predictScenario = "retained";
+let inspectedScenario = "retained";
+
 let sensitivityChartInstance = null;
 let lossChartInstance = null;
 let accChartInstance = null;
+let scenarioF1ChartInstance = null;
+let scenarioAucChartInstance = null;
 
 // --- Tab Navigation ---
 document.querySelectorAll("#navTabs .tab-btn").forEach((btn) => {
@@ -29,7 +34,8 @@ async function initApp() {
     demoSamples = sampleJson.samples || [];
 
     renderPredictTab();
-    renderModelTab();
+    renderScenarioComparisonSection();
+    renderModelScenarioDetails(inspectedScenario);
     renderEdaTab();
     renderReferencesTab();
   } catch (err) {
@@ -38,19 +44,50 @@ async function initApp() {
   }
 }
 
-function getBestExperiment() {
-  const bestId = modelInfoData.model_summary.best_model_id;
-  return modelInfoData.model_summary.experiments.find((e) => e.id === bestId);
+function getScenarioData(key) {
+  return modelInfoData.model_summary.scenarios[key];
+}
+
+function getBestExpForScenario(key) {
+  const sc = getScenarioData(key);
+  return sc.experiments.find((e) => e.id === sc.best_model_id);
 }
 
 // --- TAB 1: PREDIKSI ---
-function renderPredictTab() {
-  const best = getBestExperiment();
+function updatePredictBanner() {
+  const sc = getScenarioData(predictScenario);
+  const best = getBestExpForScenario(predictScenario);
   const arch = best.architecture;
+  document.getElementById("bannerScenarioTag").textContent =
+    predictScenario === "retained" ? "Skenario A • Dipertahankan" : "Skenario B • Dihapus Train";
   document.getElementById("bannerModelName").textContent =
     `${best.name} (${arch.input_neurons}→${arch.hidden_layers.join("→")}→${arch.output_neurons})`;
   document.getElementById("bannerModelMetrics").textContent =
-    `Test Acc ${(best.test_metrics.accuracy * 100).toFixed(1)}% • F1 ${(best.test_metrics.f1_score * 100).toFixed(1)}% • AUC ${(best.test_metrics.roc_auc * 100).toFixed(1)}%`;
+    `Train ${sc.train_samples.toLocaleString("id-ID")} • Test Acc ${(best.test_metrics.accuracy * 100).toFixed(1)}% • F1 ${(best.test_metrics.f1_score * 100).toFixed(1)}% • AUC ${(best.test_metrics.roc_auc * 100).toFixed(1)}%`;
+}
+
+function renderPredictTab() {
+  updatePredictBanner();
+
+  // Scenario Toggle Buttons (Tab 1)
+  document.querySelectorAll("#predictScenarioToggle .scen-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      predictScenario = btn.dataset.scenario;
+      document.querySelectorAll("#predictScenarioToggle .scen-btn").forEach((b) => {
+        const isActive = b.dataset.scenario === predictScenario;
+        b.classList.toggle("active", isActive);
+        if (isActive) {
+          b.classList.remove("bg-white", "text-slate-700", "hover:bg-slate-100");
+        } else {
+          b.classList.add("bg-white", "text-slate-700", "hover:bg-slate-100");
+        }
+      });
+      updatePredictBanner();
+      if (!document.getElementById("resultCard").classList.contains("hidden")) {
+        runPrediction();
+      }
+    });
+  });
 
   // Render Sample Buttons
   const sampleContainer = document.getElementById("sampleButtons");
@@ -125,7 +162,7 @@ function fillFormValues(valuesObj) {
 }
 
 async function runPrediction() {
-  const payload = {};
+  const payload = { scenario: predictScenario };
   modelInfoData.features.forEach((f) => {
     const raw = document.getElementById(`input_${f.name}`).value;
     payload[f.name] = raw === "" ? null : parseFloat(raw);
@@ -174,6 +211,7 @@ function renderPredictionResult(data) {
     probBar.className = "h-full rounded-full transition-all duration-500 bg-rose-500";
   }
 
+  document.getElementById("resultScenarioSub").textContent = data.scenario_label || "Hasil Klasifikasi BPNN";
   document.getElementById("resultLabel").textContent = data.label;
   const pctPotable = (data.probability_potable * 100).toFixed(2);
   const pctNot = (data.probability_not_potable * 100).toFixed(2);
@@ -181,6 +219,21 @@ function renderPredictionResult(data) {
   document.getElementById("probNotPotableText").textContent = `${pctNot}%`;
   document.getElementById("confidenceLevelText").textContent = `${data.confidence_level} (${(data.confidence * 100).toFixed(1)}%)`;
   probBar.style.width = `${Math.max(4, Math.min(100, data.probability_potable * 100))}%`;
+
+  // Other Scenario Comparison Box
+  if (data.comparison) {
+    const cmp = data.comparison;
+    const agreeBadge = cmp.agrees
+      ? `<span class="px-2 py-0.5 rounded-full bg-emerald-600/15 text-emerald-800 font-bold text-[11px]">Sepakat</span>`
+      : `<span class="px-2 py-0.5 rounded-full bg-amber-600/20 text-amber-900 font-bold text-[11px]">Berbeda</span>`;
+    document.getElementById("otherScenarioBox").innerHTML = `
+      <div>
+        <div class="opacity-75">Pembanding (${cmp.scenario_label}):</div>
+        <div class="font-bold mt-0.5">${cmp.label} (P = ${(cmp.probability_potable * 100).toFixed(2)}%)</div>
+      </div>
+      ${agreeBadge}
+    `;
+  }
 
   // Preprocessing notices
   const noticeEl = document.getElementById("prepNotices");
@@ -250,17 +303,107 @@ function renderPredictionResult(data) {
     .join("");
 }
 
-// --- TAB 2: ARSITEKTUR & EKSPERIMEN ---
-function renderModelTab() {
+// --- TAB 2: PERBANDINGAN 2 SKENARIO + ARSITEKTUR ---
+function renderScenarioComparisonSection() {
   const summary = modelInfoData.model_summary;
-  const best = getBestExperiment();
+  const scA = summary.scenarios.retained;
+  const scB = summary.scenarios.dropped;
+
+  document.getElementById("recommendationBanner").innerHTML =
+    `<strong>Kesimpulan Eksperimen 2 Skenario:</strong> ${summary.recommendation_reason}`;
+
+  const labels = scA.experiments.map((e, i) => `Model ${i + 1}`);
+  const f1A = scA.experiments.map((e) => +(e.test_metrics.f1_score * 100).toFixed(2));
+  const f1B = scB.experiments.map((e) => +(e.test_metrics.f1_score * 100).toFixed(2));
+  const aucA = scA.experiments.map((e) => +(e.test_metrics.roc_auc * 100).toFixed(2));
+  const aucB = scB.experiments.map((e) => +(e.test_metrics.roc_auc * 100).toFixed(2));
+
+  if (scenarioF1ChartInstance) scenarioF1ChartInstance.destroy();
+  scenarioF1ChartInstance = new Chart(document.getElementById("scenarioF1Chart"), {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [
+        { label: "Skenario A (Outlier Dipertahankan)", data: f1A, backgroundColor: "#0284c7", borderRadius: 6 },
+        { label: "Skenario B (Outlier Dihapus Train)", data: f1B, backgroundColor: "#f97316", borderRadius: 6 },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { title: { display: true, text: "Perbandingan Test F1-Score (%) — Skenario A vs B" } },
+      scales: { y: { min: 40, max: 70 } },
+    },
+  });
+
+  if (scenarioAucChartInstance) scenarioAucChartInstance.destroy();
+  scenarioAucChartInstance = new Chart(document.getElementById("scenarioAucChart"), {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [
+        { label: "Skenario A (Outlier Dipertahankan)", data: aucA, backgroundColor: "#10b981", borderRadius: 6 },
+        { label: "Skenario B (Outlier Dihapus Train)", data: aucB, backgroundColor: "#f59e0b", borderRadius: 6 },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { title: { display: true, text: "Perbandingan Test ROC-AUC (%) — Skenario A vs B" } },
+      scales: { y: { min: 55, max: 75 } },
+    },
+  });
+
+  // Head-to-head Delta Table
+  document.getElementById("scenarioHeadToHeadBody").innerHTML = scA.experiments
+    .map((eA, i) => {
+      const eB = scB.experiments[i];
+      const dF1 = (eA.test_metrics.f1_score - eB.test_metrics.f1_score) * 100;
+      const dAuc = (eA.test_metrics.roc_auc - eB.test_metrics.roc_auc) * 100;
+      const f1Cls = dF1 >= 0 ? "text-emerald-700 font-bold" : "text-rose-600 font-bold";
+      const aucCls = dAuc >= 0 ? "text-emerald-700 font-bold" : "text-rose-600 font-bold";
+      const sign = (v) => (v >= 0 ? `+${v.toFixed(2)}%` : `${v.toFixed(2)}%`);
+      return `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3 font-semibold text-slate-900">${eA.name}</td>
+          <td class="py-2.5 px-3 font-mono">${(eA.test_metrics.accuracy * 100).toFixed(2)}% / <strong>${(eA.test_metrics.f1_score * 100).toFixed(2)}%</strong> / ${(eA.test_metrics.roc_auc * 100).toFixed(2)}%</td>
+          <td class="py-2.5 px-3 font-mono">${(eB.test_metrics.accuracy * 100).toFixed(2)}% / <strong>${(eB.test_metrics.f1_score * 100).toFixed(2)}%</strong> / ${(eB.test_metrics.roc_auc * 100).toFixed(2)}%</td>
+          <td class="py-2.5 px-3 font-mono ${f1Cls}">${sign(dF1)}</td>
+          <td class="py-2.5 px-3 font-mono ${aucCls}">${sign(dAuc)}</td>
+        </tr>
+      `;
+    })
+    .join("");
+
+  // Switcher buttons for detailed model inspection
+  document.querySelectorAll("#modelScenarioSwitcher button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      inspectedScenario = btn.dataset.scenario;
+      document.querySelectorAll("#modelScenarioSwitcher button").forEach((b) => {
+        const active = b.dataset.scenario === inspectedScenario;
+        b.className = active
+          ? "px-3.5 py-2 rounded-lg text-xs font-semibold bg-sky-500 text-white transition"
+          : "px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition";
+      });
+      renderModelScenarioDetails(inspectedScenario);
+    });
+  });
+}
+
+function renderModelScenarioDetails(scenKey) {
+  const summary = modelInfoData.model_summary;
+  const sc = getScenarioData(scenKey);
+  const best = getBestExpForScenario(scenKey);
   const arch = best.architecture;
 
-  document.getElementById("bestModelDesc").textContent = best.description;
+  document.getElementById("inspectedScenarioTitle").textContent =
+    `${sc.label} (Train: ${sc.train_samples.toLocaleString("id-ID")} baris • Dihapus: ${sc.removed_train_rows} baris)`;
+  document.getElementById("expTableHeading").textContent = `Detail 4 Eksperimen BPNN — ${sc.label}`;
+  document.getElementById("bestModelDesc").textContent = `${best.description} (${sc.description})`;
   document.getElementById("bestModelBadge").textContent = `Terbaik: ${best.name}`;
   document.getElementById("selectionCriterionText").textContent = `Kriteria pemilihan model terbaik: ${summary.selection_criterion}.`;
 
-  // Neural Network Diagram (Horizontal Flow)
+  // Neural Network Diagram
   const layers = [
     { title: "Input Layer", nodes: arch.input_neurons, sub: "9 Fitur Air", color: "bg-sky-600 text-white" },
     ...arch.hidden_layers.map((n, i) => ({
@@ -284,11 +427,7 @@ function renderModelTab() {
             <div class="text-[11px] opacity-90 mt-0.5">${l.sub}</div>
           </div>
         </div>
-        ${
-          idx < layers.length - 1
-            ? `<div class="text-slate-400 font-bold text-xl px-1">→</div>`
-            : ""
-        }
+        ${idx < layers.length - 1 ? `<div class="text-slate-400 font-bold text-xl px-1">→</div>` : ""}
       `
         )
         .join("")}
@@ -316,10 +455,9 @@ function renderModelTab() {
     .join("");
 
   // Experiments Comparison Table
-  const tbody = document.getElementById("experimentsTableBody");
-  tbody.innerHTML = summary.experiments
+  document.getElementById("experimentsTableBody").innerHTML = sc.experiments
     .map((exp) => {
-      const isBest = exp.id === summary.best_model_id;
+      const isBest = exp.id === sc.best_model_id;
       const a = exp.architecture;
       const tm = exp.test_metrics;
       return `
@@ -344,19 +482,20 @@ function renderModelTab() {
 
   // Dropdown Selector for Training Curves & Confusion Matrix
   const selector = document.getElementById("expSelector");
-  selector.innerHTML = summary.experiments
+  selector.innerHTML = sc.experiments
     .map(
       (exp) =>
-        `<option value="${exp.id}" ${exp.id === summary.best_model_id ? "selected" : ""}>${exp.name}</option>`
+        `<option value="${exp.id}" ${exp.id === sc.best_model_id ? "selected" : ""}>${exp.name}</option>`
     )
     .join("");
 
-  selector.addEventListener("change", () => renderExperimentCharts(selector.value));
-  renderExperimentCharts(summary.best_model_id);
+  selector.onchange = () => renderExperimentCharts(scenKey, selector.value);
+  renderExperimentCharts(scenKey, sc.best_model_id);
 }
 
-function renderExperimentCharts(expId) {
-  const exp = modelInfoData.model_summary.experiments.find((e) => e.id === expId);
+function renderExperimentCharts(scenKey, expId) {
+  const sc = getScenarioData(scenKey);
+  const exp = sc.experiments.find((e) => e.id === expId);
   if (!exp) return;
 
   const epochs = exp.history.train_loss.map((_, i) => i + 1);
@@ -397,9 +536,9 @@ function renderExperimentCharts(expId) {
     },
   });
 
-  // Confusion Matrix
   const cm = exp.test_metrics.confusion_matrix;
-  document.getElementById("cmModelTitle").textContent = `${exp.name} • Total ${cm.tn + cm.fp + cm.fn + cm.tp} data uji`;
+  document.getElementById("cmModelTitle").textContent =
+    `${exp.name} • ${scenKey === "retained" ? "Skenario A" : "Skenario B"} • ${cm.tn + cm.fp + cm.fn + cm.tp} data uji`;
   document.getElementById("cmTN").textContent = cm.tn;
   document.getElementById("cmFP").textContent = cm.fp;
   document.getElementById("cmFN").textContent = cm.fn;
@@ -415,11 +554,12 @@ function renderExperimentCharts(expId) {
 // --- TAB 3: DATA & PREPROCESSING ---
 function renderEdaTab() {
   const ds = modelInfoData.model_summary.dataset;
+  const scB = modelInfoData.model_summary.scenarios.dropped;
   const stats = [
     { label: "Total Sampel", value: ds.total_samples.toLocaleString("id-ID"), sub: "Water Potability Dataset" },
-    { label: "Data Training (70%)", value: ds.train_samples.toLocaleString("id-ID"), sub: `Kelas 0: ${ds.class_distribution.train["0"]} • Kelas 1: ${ds.class_distribution.train["1"]}` },
-    { label: "Validation (15%)", value: ds.val_samples.toLocaleString("id-ID"), sub: `Kelas 0: ${ds.class_distribution.val["0"]} • Kelas 1: ${ds.class_distribution.val["1"]}` },
-    { label: "Testing (15%)", value: ds.test_samples.toLocaleString("id-ID"), sub: `Kelas 0: ${ds.class_distribution.test["0"]} • Kelas 1: ${ds.class_distribution.test["1"]}` },
+    { label: "Training (Skenario A / B)", value: `${ds.train_samples} / ${scB.train_samples}`, sub: `Skenario B membuang ${scB.removed_train_rows} baris outlier` },
+    { label: "Validation (15% Utuh)", value: ds.val_samples.toLocaleString("id-ID"), sub: `Kelas 0: ${ds.class_distribution.val["0"]} • Kelas 1: ${ds.class_distribution.val["1"]}` },
+    { label: "Testing (15% Utuh)", value: ds.test_samples.toLocaleString("id-ID"), sub: `Kelas 0: ${ds.class_distribution.test["0"]} • Kelas 1: ${ds.class_distribution.test["1"]}` },
   ];
   document.getElementById("datasetStatsCards").innerHTML = stats
     .map(

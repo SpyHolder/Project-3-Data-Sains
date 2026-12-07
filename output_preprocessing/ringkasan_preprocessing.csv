@@ -2,8 +2,7 @@ tahap,jumlah_baris,jumlah_kolom,keterangan
 Data awal (file CSV),3276,10,1434 sel kosong pada 1265 baris
 Hapus duplikat,3276,10,0 baris duplikat dihapus
 Split Train / Validasi / Test,3276,10,2293 / 491 / 492 baris (stratified 70/15/15)
-Deteksi outlier IQR (data train asli),3276,10,"385 sel outlier terdeteksi (Q1, Q3, IQR & batas whisker sebelum imputasi)"
-Kebijakan outlier,3276,10,"Dipertahankan apa adanya (0 sel diubah, 0 baris dihapus; indikator ekstrem kualitas air)"
-Imputasi missing value (median train),3276,10,"1434 sel diisi, 0 baris dihapus"
-Standardisasi (Z-score),3276,10,"Semua nilai fitur diubah skalanya, jumlah baris tetap"
-DATA AKHIR,3276,10,Baris dihapus total = 0
+Deteksi outlier IQR (data train asli),3276,10,385 sel outlier pada 343 baris (Train: 232 baris / 10.12%)
+Skenario A — Outlier Dipertahankan,3276,10,"Train=2293 (0 baris dihapus), Val=491, Test=492; 1434 sel diimputasi median"
+Skenario B — Outlier Dihapus di Train,3044,10,"Train=2061 (232 baris outlier dihapus), Val=491 & Test=492 tetap utuh"
+Standardisasi (Z-score),3276,10,StandardScaler di-fit terpisah hanya pada data training masing-masing skenario

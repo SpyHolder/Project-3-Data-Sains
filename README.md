@@ -51,9 +51,11 @@ Dijalankan oleh `preprocessing.py` dari data mentah `data/water_potability.csv`.
 
 ---
 
-## Ringkasan Hasil 4 Eksperimen BPNN
+## Ringkasan Hasil 8 Eksperimen BPNN (Perbandingan 2 Skenario Outlier)
 
-Dataset: **Water Potability** (3.276 sampel; 2.293 train / 491 val / 492 test; 9 fitur numerik; target biner `Potability`).
+Dataset: **Water Potability** (3.276 sampel; 9 fitur numerik; target biner `Potability`). Semua eksperimen dievaluasi pada **Test Set utuh yang sama (492 baris)** agar perbandingan 100% adil:
+
+### Skenario A — Outlier Dipertahankan (2.293 baris train, 0 baris dihapus) ⭐ Direkomendasikan
 
 | Eksperimen | Hidden Layer | Aktivasi | LR / Batch | Best Epoch | Val Acc | Val F1 | Val AUC | Test Acc | Test Prec | Test Rec | Test F1 | Test AUC |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -62,7 +64,16 @@ Dataset: **Water Potability** (3.276 sampel; 2.293 train / 491 val / 492 test; 9
 | Model 3 (3-HL Deep) | `64–32–16` | ReLU | 0.001 / 32 | 20 | 62.12% | 51.31% | 64.39% | 65.24% | 55.50% | 55.21% | 55.35% | 67.72% |
 | Model 4 (2-HL Tanh) | `48–24` | Tanh | 0.003 / 16 | 12 | 58.66% | 52.01% | 64.86% | 62.20% | 51.33% | 60.42% | 55.50% | 66.51% |
 
-> **Model 2 (2-HL Balanced)** dipilih sebagai model terbaik berdasarkan skor gabungan Validation (50% ROC-AUC + 50% F1-Score) agar tetap seimbang pada dataset dengan distribusi kelas tidak seimbang (61% kelas `0` vs 39% kelas `1`). Model 1 mencapai akurasi tertinggi (70,12%), tetapi recall kelas "Layak Minum"-nya rendah (40,62%) karena cenderung menebak kelas mayoritas.
+### Skenario B — Outlier Dihapus pada Training (2.061 baris train, 232 baris / 10,12% dihapus)
+
+| Eksperimen | Hidden Layer | Aktivasi | LR / Batch | Best Epoch | Val Acc | Val F1 | Val AUC | Test Acc | Test Prec | Test Rec | Test F1 | Test AUC |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Model 1 (Baseline 1-HL) | `16` | ReLU | 0.01 / 32 | 4 | 68.23% | 49.35% | 65.63% | 70.73% | 69.35% | 44.79% | 54.43% | 69.52% |
+| Model 2 (2-HL Balanced) | `32–16` | ReLU | 0.005 / 32 | 5 | 59.67% | 54.17% | 62.39% | 58.94% | 48.03% | 63.54% | 54.71% | 65.25% |
+| Model 3 (3-HL Deep) | `64–32–16` | ReLU | 0.001 / 32 | 15 | 62.32% | 55.42% | 65.00% | 59.55% | 48.48% | 58.33% | 52.96% | 64.85% |
+| **Model 4 (2-HL Tanh) ⭐** | **`48–24`** | **Tanh** | **0.003 / 16** | **25** | **63.14%** | **54.64%** | **66.31%** | **63.01%** | **52.38%** | **57.29%** | **54.73%** | **65.67%** |
+
+> **Kesimpulan Perbandingan:** **Skenario A (Outlier Dipertahankan)** lebih unggul secara keseluruhan — mencapai Test F1-Score tertinggi (**57,01%** vs **54,73%** pada Skenario B) dan ROC-AUC lebih tinggi (**67,84%** vs **65,67%**), sekaligus mempertahankan 232 baris data latih (termasuk 101 sampel kelas minoritas Layak Minum) serta sinyal ekstrem pencemaran air. Kedua skenario dapat dipilih dan dibandingkan langsung secara interaktif di aplikasi web.
 
 ---
 

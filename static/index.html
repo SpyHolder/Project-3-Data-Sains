@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AquaBPNN — Klasifikasi Kelayakan Air Minum (BPNN)</title>
+  <title>AquaBPNN — Klasifikasi Kelayakan Air Minum (BPNN 2 Skenario)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
@@ -13,6 +13,11 @@
       background-color: #0284c7;
       color: #ffffff;
       box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+    .scen-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
     }
   </style>
 </head>
@@ -29,7 +34,7 @@
         </div>
         <div>
           <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">AquaBPNN</h1>
-          <p class="text-xs text-slate-500">Aplikasi Klasifikasi Kelayakan Air Minum • Backpropagation Neural Network</p>
+          <p class="text-xs text-slate-500">Klasifikasi Kelayakan Air Minum • BPNN (2 Skenario Outlier)</p>
         </div>
       </div>
 
@@ -39,10 +44,10 @@
           Prediksi Air
         </button>
         <button data-tab="model" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
-          Arsitektur & Eksperimen
+          Arsitektur &amp; 2 Skenario
         </button>
         <button data-tab="eda" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
-          Data & Preprocessing
+          Data &amp; Preprocessing
         </button>
         <button data-tab="references" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
           Referensi Fitur
@@ -60,15 +65,15 @@
       <div class="bg-gradient-to-r from-sky-600 to-cyan-700 rounded-2xl p-6 text-white shadow-lg flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20 backdrop-blur">
-            Klasifikasi Biner • Water Potability
+            Klasifikasi Biner • Water Potability • 2 Skenario Outlier
           </span>
           <h2 class="text-2xl font-bold mt-2">Uji Kelayakan Air Minum secara Instan</h2>
           <p class="text-sky-100 text-sm mt-1 max-w-2xl">
-            Masukkan 9 parameter kualitas air di bawah ini. Data otomatis melalui imputasi median (jika ada nilai kosong) dan StandardScaler, sementara nilai ekstrem/outlier dipertahankan apa adanya sebagai sinyal kualitas air sebelum diproses oleh model BPNN terbaik.
+            Masukkan 9 parameter kualitas air di bawah ini dan pilih skenario model BPNN (**Skenario A: Outlier Dipertahankan** atau **Skenario B: Outlier Dihapus di Training**). Hasil prediksi keduanya langsung dibandingkan otomatis.
           </p>
         </div>
         <div class="bg-white/10 backdrop-blur rounded-xl px-4 py-3 text-sm shrink-0 border border-white/15">
-          <div class="text-sky-100 text-xs">Model Aktif</div>
+          <div class="text-sky-100 text-xs">Model Aktif (<span id="bannerScenarioTag">Skenario A</span>)</div>
           <div id="bannerModelName" class="font-bold text-base">Memuat...</div>
           <div id="bannerModelMetrics" class="text-xs text-sky-100 mt-0.5">-</div>
         </div>
@@ -77,7 +82,25 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <!-- Input Form -->
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+          <!-- Scenario Picker for Prediction -->
+          <div class="mb-5 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-slate-700 mb-2">Pilih Skenario Model BPNN:</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="predictScenarioToggle">
+              <button type="button" data-scenario="retained" class="scen-btn active text-left px-3.5 py-2.5 rounded-lg border border-slate-200 text-xs transition">
+                <div class="font-bold flex items-center justify-between">
+                  <span>Skenario A: Outlier Dipertahankan</span>
+                  <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px]">Rekomendasi</span>
+                </div>
+                <div class="opacity-80 mt-0.5">2.293 data latih utuh (0 baris dihapus)</div>
+              </button>
+              <button type="button" data-scenario="dropped" class="scen-btn text-left px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 text-xs transition">
+                <div class="font-bold">Skenario B: Outlier Dihapus</div>
+                <div class="opacity-75 mt-0.5">2.061 data latih (232 outlier dibuang)</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
             <div>
               <h3 class="text-lg font-bold text-slate-900">Input 9 Parameter Air</h3>
               <p class="text-xs text-slate-500">Gunakan tombol sampel di bawah untuk simulasi cepat dari data uji.</p>
@@ -91,9 +114,7 @@
           <div id="sampleButtons" class="flex flex-wrap gap-2 mb-5"></div>
 
           <form id="predictForm" class="space-y-5">
-            <div id="featureInputsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-              <!-- Generated dynamically by app.js -->
-            </div>
+            <div id="featureInputsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
 
             <div class="pt-2 flex flex-wrap items-center gap-3">
               <button type="submit" id="btnSubmitPredict" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-sky-600 hover:bg-sky-700 text-white font-semibold px-6 py-3 rounded-xl shadow-md shadow-sky-600/20 transition">
@@ -110,7 +131,7 @@
         </div>
 
         <!-- Prediction Result Panel -->
-        <div class="lg:col-span-5 space-y-6">
+        <div class="lg:col-span-5 space-y-5">
           <!-- Empty State -->
           <div id="resultEmpty" class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
             <div class="w-14 h-14 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mx-auto mb-3">
@@ -129,7 +150,7 @@
             <div id="resultStatusBox" class="rounded-2xl p-6 border shadow-sm">
               <div class="flex items-start justify-between gap-3">
                 <div>
-                  <span class="text-xs font-semibold uppercase tracking-wider opacity-75">Hasil Klasifikasi BPNN</span>
+                  <span id="resultScenarioSub" class="text-xs font-semibold uppercase tracking-wider opacity-75">Hasil Klasifikasi BPNN</span>
                   <h3 id="resultLabel" class="text-2xl font-extrabold mt-1">-</h3>
                 </div>
                 <span id="resultBadge" class="px-3 py-1 rounded-full text-xs font-bold">-</span>
@@ -150,8 +171,11 @@
                 </div>
               </div>
 
+              <!-- Cross-Scenario Live Comparison Box -->
+              <div id="otherScenarioBox" class="mt-4 pt-3 border-t border-black/10 text-xs flex items-center justify-between gap-2"></div>
+
               <!-- Preprocessing notices -->
-              <div id="prepNotices" class="hidden mt-4 pt-3 border-t border-black/10 text-xs space-y-1"></div>
+              <div id="prepNotices" class="hidden mt-3 pt-3 border-t border-black/10 text-xs space-y-1"></div>
             </div>
 
             <!-- Local Feature Sensitivity Chart -->
@@ -185,8 +209,67 @@
       </div>
     </section>
 
-    <!-- TAB 2: ARSITEKTUR & EKSPERIMEN BPNN -->
+    <!-- TAB 2: ARSITEKTUR & PERBANDINGAN 2 SKENARIO -->
     <section id="tab-model" class="tab-panel hidden space-y-6">
+      <!-- Direct Head-to-Head Comparison: Scenario A vs Scenario B -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Perbandingan 2 Implementasi Penanganan Outlier (Test Set Utuh: 492 Baris)</h2>
+            <p class="text-sm text-slate-500 mt-0.5">
+              Menguji pengaruh penghapusan 232 baris outlier pada data latih dibanding mempertahankan seluruh data latih pada 4 arsitektur BPNN yang identik.
+            </p>
+          </div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 w-fit">
+            Pemenang: Skenario A (Outlier Dipertahankan)
+          </span>
+        </div>
+
+        <div id="recommendationBanner" class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-xs text-emerald-950 leading-relaxed"></div>
+
+        <!-- Chart.js Side-by-Side Scenario Comparison -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="h-64 bg-slate-50 rounded-xl border border-slate-200 p-3">
+            <canvas id="scenarioF1Chart"></canvas>
+          </div>
+          <div class="h-64 bg-slate-50 rounded-xl border border-slate-200 p-3">
+            <canvas id="scenarioAucChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Head-to-head Delta Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs">
+            <thead>
+              <tr class="text-left uppercase text-slate-500 bg-slate-50 border-y border-slate-200">
+                <th class="py-2.5 px-3">Model BPNN</th>
+                <th class="py-2.5 px-3 text-sky-700">Skenario A: Acc / F1 / AUC (2.293 train)</th>
+                <th class="py-2.5 px-3 text-amber-700">Skenario B: Acc / F1 / AUC (2.061 train)</th>
+                <th class="py-2.5 px-3">Selisih F1 (A &minus; B)</th>
+                <th class="py-2.5 px-3">Selisih AUC (A &minus; B)</th>
+              </tr>
+            </thead>
+            <tbody id="scenarioHeadToHeadBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Detailed Inspection Switcher per Scenario -->
+      <div class="bg-slate-900 rounded-2xl p-4 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="text-xs text-slate-400">Inspeksi Detail Arsitektur, Kurva Training &amp; Confusion Matrix</div>
+          <div id="inspectedScenarioTitle" class="font-bold text-base">Skenario A — Outlier Dipertahankan</div>
+        </div>
+        <div class="flex gap-2" id="modelScenarioSwitcher">
+          <button type="button" data-scenario="retained" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-sky-500 text-white transition">
+            Skenario A (Dipertahankan)
+          </button>
+          <button type="button" data-scenario="dropped" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+            Skenario B (Dihapus Train)
+          </button>
+        </div>
+      </div>
+
       <!-- Architecture Overview -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
@@ -199,16 +282,13 @@
           </span>
         </div>
 
-        <!-- Visual Neural Network Diagram -->
         <div id="nnDiagram" class="bg-slate-50 rounded-xl border border-slate-200 p-5 overflow-x-auto mb-6"></div>
-
-        <!-- Hyperparameter Grid -->
         <div id="hyperparamCards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
       </div>
 
       <!-- Experiment Comparison Table -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-        <h3 class="text-lg font-bold text-slate-900 mb-1">Perbandingan 4 Eksperimen Konfigurasi BPNN</h3>
+        <h3 class="text-lg font-bold text-slate-900 mb-1" id="expTableHeading">Detail 4 Eksperimen Konfigurasi BPNN</h3>
         <p class="text-xs text-slate-500 mb-4" id="selectionCriterionText">-</p>
         <div class="overflow-x-auto">
           <table class="w-full text-sm">
@@ -236,7 +316,7 @@
         <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
             <div>
-              <h3 class="text-base font-bold text-slate-900">Kurva Pelatihan (Loss & Akurasi per Epoch)</h3>
+              <h3 class="text-base font-bold text-slate-900">Kurva Pelatihan (Loss &amp; Akurasi per Epoch)</h3>
               <p class="text-xs text-slate-500">Pilih model untuk melihat proses konvergensi backpropagation.</p>
             </div>
             <select id="expSelector" class="text-sm border border-slate-300 rounded-lg px-3 py-1.5 bg-white font-medium"></select>
@@ -287,6 +367,26 @@
     <section id="tab-eda" class="tab-panel hidden space-y-6">
       <div id="datasetStatsCards" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
+      <!-- Perbandingan Jumlah Data Skenario A vs B -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <h3 class="font-bold text-slate-900 text-sm mb-2">Dampak Penghapusan Outlier pada Jumlah Data (Skenario A vs Skenario B)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="rounded-xl bg-sky-50 border border-sky-200 p-4">
+            <div class="font-bold text-sky-900">Skenario A — Outlier Dipertahankan (Rekomendasi)</div>
+            <p class="text-sky-800 mt-1">
+              Train: <strong>2.293 baris</strong> (0 dihapus) • Validasi: <strong>491</strong> • Testing: <strong>492</strong> • Total: <strong>3.276 baris</strong>.
+              Seluruh nilai ekstrem dipertahankan sebagai sinyal pencemaran air.
+            </p>
+          </div>
+          <div class="rounded-xl bg-amber-50 border border-amber-200 p-4">
+            <div class="font-bold text-amber-900">Skenario B — Outlier Dihapus pada Training</div>
+            <p class="text-amber-800 mt-1">
+              Train: <strong>2.061 baris</strong> (<strong>232 baris / 10,12% dihapus</strong>: 131 kelas 0 &amp; 101 kelas 1) • Validasi: <strong>491</strong> • Testing: <strong>492</strong> (tetap utuh agar evaluasi adil).
+            </p>
+          </div>
+        </div>
+      </div>
+
       <!-- Visualisasi dari output_preprocessing -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
@@ -298,12 +398,12 @@
           <img src="/preprocessing-assets/korelasi.png" alt="Korelasi Fitur" class="w-full rounded-lg border border-slate-100" />
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-          <h3 class="font-bold text-slate-900 text-sm mb-3">Boxplot Data Training Asli (Deteksi Outlier IQR)</h3>
-          <img src="/preprocessing-assets/boxplot_sebelum.png" alt="Boxplot Sebelum" class="w-full rounded-lg border border-slate-100" />
+          <h3 class="font-bold text-slate-900 text-sm mb-3">Skenario A: Boxplot Data Training (Outlier Dipertahankan — 2.293 baris)</h3>
+          <img src="/preprocessing-assets/boxplot_sesudah.png" alt="Boxplot Skenario A" class="w-full rounded-lg border border-slate-100" />
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-          <h3 class="font-bold text-slate-900 text-sm mb-3">Boxplot Data Training Sesudah Imputasi (Outlier Dipertahankan)</h3>
-          <img src="/preprocessing-assets/boxplot_sesudah.png" alt="Boxplot Sesudah" class="w-full rounded-lg border border-slate-100" />
+          <h3 class="font-bold text-slate-900 text-sm mb-3">Skenario B: Boxplot Data Training (Outlier Dihapus — 2.061 baris)</h3>
+          <img src="/preprocessing-assets/boxplot_sesudah_hapus.png" alt="Boxplot Skenario B" class="w-full rounded-lg border border-slate-100" />
         </div>
       </div>
 
@@ -327,12 +427,12 @@
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-          <h3 class="font-bold text-slate-900 text-sm mb-1">Laporan Outlier Metode IQR (Data Training Asli, Sebelum Imputasi)</h3>
+          <h3 class="font-bold text-slate-900 text-sm mb-1">Laporan Deteksi Outlier Metode IQR (Data Training Asli, Sebelum Imputasi)</h3>
           <p class="text-xs text-slate-500 mb-3">Sumber: <code>output_preprocessing/outlier_report.csv</code></p>
           <div class="rounded-xl bg-sky-50 border border-sky-200 p-3 text-xs text-sky-900 mb-4 leading-relaxed">
             <strong>Cara hitung:</strong> IQR = Q3 &minus; Q1 &bull; Pagar bawah = Q1 &minus; 1,5&times;IQR &bull; Pagar atas = Q3 + 1,5&times;IQR<br/>
             <strong>Batas bawah</strong> = nilai data terkecil yang &ge; pagar bawah &bull; <strong>Batas atas</strong> = nilai data terbesar yang &le; pagar atas (whisker boxplot).<br/>
-            <strong>Kebijakan:</strong> Outlier terdeteksi <strong>dipertahankan apa adanya</strong> (0 sel diubah, 0 baris dihapus) karena nilai ekstrem pada kualitas air minum merupakan indikator penting pencemaran (bukan <em>noise</em>) dan terbukti meningkatkan performa seluruh model BPNN. Semua parameter dihitung hanya dari data training (tanpa data leakage).
+            Semua parameter dihitung hanya dari data training (tanpa data leakage), lalu dibandingkan dampaknya pada <strong>Skenario A (dipertahankan)</strong> vs <strong>Skenario B (232 baris dihapus di training)</strong>.
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-xs">
@@ -362,9 +462,9 @@
     <!-- TAB 4: REFERENSI FITUR & JURNAL OPEN ACCESS -->
     <section id="tab-references" class="tab-panel hidden space-y-6">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-        <h2 class="text-xl font-bold text-slate-900">Penjelasan & Referensi Setiap Fitur Input</h2>
+        <h2 class="text-xl font-bold text-slate-900">Penjelasan &amp; Referensi Setiap Fitur Input</h2>
         <p class="text-sm text-slate-500 mt-1 mb-5">
-          Sesuai ketentuan Tugas Project 3, setiap fitur kualitas air minum yang digunakan memiliki dasar ilmiah dan standar baku mutu publik (WHO IRIS & US EPA — dapat diakses gratis tanpa login).
+          Sesuai ketentuan Tugas Project 3, setiap fitur kualitas air minum yang digunakan memiliki dasar ilmiah dan standar baku mutu publik (WHO IRIS &amp; US EPA — dapat diakses gratis tanpa login).
         </p>
         <div class="overflow-x-auto">
           <table class="w-full text-sm">
@@ -374,7 +474,7 @@
                 <th class="py-3 px-3">Satuan</th>
                 <th class="py-3 px-3">Rentang Ideal</th>
                 <th class="py-3 px-3">Median Data</th>
-                <th class="py-3 px-3">Deskripsi & Referensi Pendukung (Open Access)</th>
+                <th class="py-3 px-3">Deskripsi &amp; Referensi Pendukung (Open Access)</th>
               </tr>
             </thead>
             <tbody id="referencesTableBody" class="divide-y divide-slate-100"></tbody>
@@ -386,13 +486,13 @@
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
           <div>
-            <h2 class="text-xl font-bold text-slate-900">Jurnal & Dokumen Referensi (Open Access)</h2>
+            <h2 class="text-xl font-bold text-slate-900">Jurnal &amp; Dokumen Referensi (Open Access)</h2>
             <p class="text-sm text-slate-500 mt-0.5">
               Seluruh tautan di bawah bersifat publik dan dapat dibuka gratis tanpa login institusi atau langganan.
             </p>
           </div>
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 w-fit">
-            100% Public & Open Access
+            100% Public &amp; Open Access
           </span>
         </div>
         <div id="openAccessRefsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -402,7 +502,7 @@
   </main>
 
   <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
-    Tugas Project 3 Mata Kuliah Data Sains • Klasifikasi Biner Kualitas Air Minum dengan Backpropagation Neural Network (FastAPI + TailwindCSS)
+    Tugas Project 3 Mata Kuliah Data Sains • Klasifikasi Biner Kualitas Air Minum dengan Backpropagation Neural Network (2 Skenario Outlier • FastAPI + TailwindCSS)
   </footer>
 
   <script src="/static/app.js"></script>

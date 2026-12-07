@@ -189,9 +189,17 @@ OPEN_ACCESS_REFERENCES = [
     },
 ]
 
-# Load preprocessor, model, dan hasil eksperimen saat startup
-preprocessor = joblib.load(os.path.join(PREP_DIR, "preprocessor.pkl"))
-bpnn_model = joblib.load(os.path.join(MODEL_DIR, "best_bpnn_model.pkl"))
+# Load preprocessor, model terbaik untuk 2 skenario (retained & dropped), dan hasil eksperimen
+preprocessors = {
+    "retained": joblib.load(os.path.join(PREP_DIR, "preprocessor.pkl")),
+    "dropped": joblib.load(os.path.join(PREP_DIR, "preprocessor_drop.pkl")),
+}
+bpnn_models = {
+    "retained": joblib.load(os.path.join(MODEL_DIR, "best_bpnn_retained.pkl")),
+    "dropped": joblib.load(os.path.join(MODEL_DIR, "best_bpnn_dropped.pkl")),
+}
+preprocessor = preprocessors["retained"]
+bpnn_model = bpnn_models["retained"]
 with open(os.path.join(MODEL_DIR, "experiment_results.json"), "r", encoding="utf-8") as f:
     experiment_results = json.load(f)
 
@@ -206,20 +214,22 @@ class WaterInput(BaseModel):
     Organic_carbon: Optional[float] = Field(default=None, description="Karbon Organik (ppm)")
     Trihalomethanes: Optional[float] = Field(default=None, description="Trihalometana (µg/L)")
     Turbidity: Optional[float] = Field(default=None, description="Kekeruhan (NTU)")
+    scenario: str = Field(default="retained", description="Skenario model: 'retained' (Skenario A) atau 'dropped' (Skenario B)")
 
 
-def preprocess_single(raw_dict: dict) -> tuple[np.ndarray, dict, list[str], list[str]]:
+def preprocess_single(raw_dict: dict, scenario: str = "retained") -> tuple[np.ndarray, dict, list[str], list[str]]:
     """
-    Menerapkan pipeline preprocessing yang identik dengan output_preprocessing/preprocessor.pkl:
-    1. Imputasi missing value menggunakan median training
-    2. Deteksi outlier informatif terhadap batas whisker training (nilai DIPERTAHANKAN apa adanya, tanpa clipping)
-    3. Standardisasi menggunakan StandardScaler
+    Menerapkan pipeline preprocessing sesuai skenario terpilih:
+    1. Imputasi missing value menggunakan median training skenario tersebut
+    2. Deteksi outlier informatif terhadap batas whisker training (nilai input tidak dipotong)
+    3. Standardisasi menggunakan StandardScaler skenario tersebut
     """
-    features = preprocessor["features"]
-    medians = preprocessor["medians"]
-    lower = preprocessor["lower"]
-    upper = preprocessor["upper"]
-    scaler = preprocessor["scaler"]
+    prep_obj = preprocessors.get(scenario, preprocessors["retained"])
+    features = prep_obj["features"]
+    medians = prep_obj["medians"]
+    lower = prep_obj["lower"]
+    upper = prep_obj["upper"]
+    scaler = prep_obj["scaler"]
 
     imputed_fields = []
     outlier_fields = []
@@ -244,7 +254,7 @@ def preprocess_single(raw_dict: dict) -> tuple[np.ndarray, dict, list[str], list
     return X_scaled, cleaned, imputed_fields, outlier_fields
 
 
-def compute_local_sensitivity(X_scaled: np.ndarray, features: list[str]) -> list[dict]:
+def compute_local_sensitivity(X_scaled: np.ndarray, features: list[str], model) -> list[dict]:
     """Menghitung sensitivitas lokal (gradien numerik dP/dx) untuk interpretabilitas BPNN."""
     eps = 1e-3
     impacts = []
@@ -253,10 +263,9 @@ def compute_local_sensitivity(X_scaled: np.ndarray, features: list[str]) -> list
         X_minus = X_scaled.copy()
         X_plus[0, idx] += eps
         X_minus[0, idx] -= eps
-        p_plus = float(bpnn_model.predict_proba(X_plus)[0])
-        p_minus = float(bpnn_model.predict_proba(X_minus)[0])
+        p_plus = float(model.predict_proba(X_plus)[0])
+        p_minus = float(model.predict_proba(X_minus)[0])
         grad = (p_plus - p_minus) / (2.0 * eps)
-        # Kontribusi aproksimasi = grad * nilai_zscore
         contrib = grad * float(X_scaled[0, idx])
         impacts.append({
             "feature": feat,
@@ -342,13 +351,27 @@ def get_demo_samples():
 @app.post("/api/predict")
 def predict_potability(payload: WaterInput):
     raw_dict = payload.model_dump()
-    features = preprocessor["features"]
+    scenario = raw_dict.pop("scenario", "retained")
+    if scenario not in bpnn_models:
+        raise HTTPException(status_code=400, detail="Skenario tidak valid. Pilih 'retained' atau 'dropped'.")
 
-    X_scaled, cleaned, imputed_fields, outlier_fields = preprocess_single(raw_dict)
-    prob_potable = float(bpnn_model.predict_proba(X_scaled)[0])
+    model = bpnn_models[scenario]
+    features = preprocessors[scenario]["features"]
+
+    X_scaled, cleaned, imputed_fields, outlier_fields = preprocess_single(raw_dict, scenario)
+    prob_potable = float(model.predict_proba(X_scaled)[0])
     prob_not_potable = 1.0 - prob_potable
-    threshold = float(bpnn_model.threshold)
+    threshold = float(model.threshold)
     prediction = int(prob_potable >= threshold)
+
+    # Hitung juga prediksi dari skenario pembanding untuk ditampilkan berdampingan
+    other_key = "dropped" if scenario == "retained" else "retained"
+    X_other, _, _, _ = preprocess_single(raw_dict, other_key)
+    other_model = bpnn_models[other_key]
+    other_prob = float(other_model.predict_proba(X_other)[0])
+    other_pred = int(other_prob >= float(other_model.threshold))
+    other_meta = experiment_results["scenarios"][other_key]
+    active_meta = experiment_results["scenarios"][scenario]
 
     # Evaluasi masing-masing parameter terhadap rentang acuan WHO/Permenkes
     parameter_checks = []
@@ -366,7 +389,7 @@ def predict_potability(payload: WaterInput):
             "in_range": in_range,
         })
 
-    sensitivity = compute_local_sensitivity(X_scaled, features)
+    sensitivity = compute_local_sensitivity(X_scaled, features, model)
 
     confidence = prob_potable if prediction == 1 else prob_not_potable
     if confidence >= 0.75:
@@ -377,6 +400,8 @@ def predict_potability(payload: WaterInput):
         confidence_level = "Rendah (Mendekati Batas Keputusan)"
 
     return {
+        "scenario": scenario,
+        "scenario_label": active_meta["label"],
         "prediction": prediction,
         "label": "Layak Minum (Potable)" if prediction == 1 else "Tidak Layak Minum (Not Potable)",
         "probability_potable": round(prob_potable, 4),
@@ -387,6 +412,14 @@ def predict_potability(payload: WaterInput):
         "imputed_fields": imputed_fields,
         "outlier_fields": outlier_fields,
         "clipped_fields": [],
+        "comparison": {
+            "scenario": other_key,
+            "scenario_label": other_meta["label"],
+            "prediction": other_pred,
+            "label": "Layak Minum (Potable)" if other_pred == 1 else "Tidak Layak Minum (Not Potable)",
+            "probability_potable": round(other_prob, 4),
+            "agrees": other_pred == prediction,
+        },
         "parameter_checks": parameter_checks,
         "feature_sensitivity": sensitivity,
     }
