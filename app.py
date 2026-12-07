@@ -212,7 +212,7 @@ def preprocess_single(raw_dict: dict) -> tuple[np.ndarray, dict, list[str], list
     """
     Menerapkan pipeline preprocessing yang identik dengan output_preprocessing/preprocessor.pkl:
     1. Imputasi missing value menggunakan median training
-    2. Clipping outlier menggunakan batas IQR (lower & upper)
+    2. Deteksi outlier informatif terhadap batas whisker training (nilai DIPERTAHANKAN apa adanya, tanpa clipping)
     3. Standardisasi menggunakan StandardScaler
     """
     features = preprocessor["features"]
@@ -222,7 +222,7 @@ def preprocess_single(raw_dict: dict) -> tuple[np.ndarray, dict, list[str], list
     scaler = preprocessor["scaler"]
 
     imputed_fields = []
-    clipped_fields = []
+    outlier_fields = []
     cleaned = {}
 
     for feat in features:
@@ -236,13 +236,12 @@ def preprocess_single(raw_dict: dict) -> tuple[np.ndarray, dict, list[str], list
         lo = float(lower[feat])
         hi = float(upper[feat])
         if val < lo or val > hi:
-            clipped_fields.append(feat)
-            val = float(np.clip(val, lo, hi))
+            outlier_fields.append(feat)
         cleaned[feat] = val
 
     df_in = pd.DataFrame([cleaned], columns=features)
     X_scaled = scaler.transform(df_in)
-    return X_scaled, cleaned, imputed_fields, clipped_fields
+    return X_scaled, cleaned, imputed_fields, outlier_fields
 
 
 def compute_local_sensitivity(X_scaled: np.ndarray, features: list[str]) -> list[dict]:
@@ -345,7 +344,7 @@ def predict_potability(payload: WaterInput):
     raw_dict = payload.model_dump()
     features = preprocessor["features"]
 
-    X_scaled, cleaned, imputed_fields, clipped_fields = preprocess_single(raw_dict)
+    X_scaled, cleaned, imputed_fields, outlier_fields = preprocess_single(raw_dict)
     prob_potable = float(bpnn_model.predict_proba(X_scaled)[0])
     prob_not_potable = 1.0 - prob_potable
     threshold = float(bpnn_model.threshold)
@@ -386,7 +385,8 @@ def predict_potability(payload: WaterInput):
         "confidence_level": confidence_level,
         "threshold": threshold,
         "imputed_fields": imputed_fields,
-        "clipped_fields": clipped_fields,
+        "outlier_fields": outlier_fields,
+        "clipped_fields": [],
         "parameter_checks": parameter_checks,
         "feature_sensitivity": sensitivity,
     }

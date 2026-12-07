@@ -185,11 +185,11 @@ function renderPredictionResult(data) {
   // Preprocessing notices
   const noticeEl = document.getElementById("prepNotices");
   const notices = [];
-  if (data.imputed_fields.length > 0) {
+  if (data.imputed_fields && data.imputed_fields.length > 0) {
     notices.push(`• Imputasi median otomatis diterapkan pada: <strong>${data.imputed_fields.join(", ")}</strong>.`);
   }
-  if (data.clipped_fields.length > 0) {
-    notices.push(`• Outlier IQR clipping diterapkan pada: <strong>${data.clipped_fields.join(", ")}</strong>.`);
+  if (data.outlier_fields && data.outlier_fields.length > 0) {
+    notices.push(`• Nilai ekstrem (outlier) terdeteksi pada: <strong>${data.outlier_fields.join(", ")}</strong> — dipertahankan apa adanya tanpa diubah.`);
   }
   if (notices.length > 0) {
     noticeEl.innerHTML = notices.join("<br/>");

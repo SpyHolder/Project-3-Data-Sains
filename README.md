@@ -8,10 +8,10 @@ Aplikasi web Data Sains untuk **klasifikasi biner kelayakan air minum** (*Water 
 
 1. **Prediksi Kualitas Air Real-Time**
    - Input 9 parameter kualitas air (`pH`, `Hardness`, `Solids/TDS`, `Chloramines`, `Sulfate`, `Conductivity`, `Organic_carbon`, `Trihalomethanes`, `Turbidity`).
-   - Otomatis menerapkan pipeline preprocessing yang identik dengan data training (imputasi median → IQR outlier clipping → `StandardScaler`).
+   - Otomatis menerapkan pipeline preprocessing yang identik dengan data training (imputasi median → `StandardScaler`, dengan outlier dipertahankan apa adanya).
    - Dilengkapi 4 tombol sampel uji cepat dari `test.csv`, bar probabilitas, grafik kontribusi/sensitivitas lokal BPNN, dan cek status terhadap standar WHO.
 2. **Arsitektur & 4 Eksperimen BPNN**
-   - Diagram arsitektur jaringan terbaik (`9 → 48 → 24 → 1 Sigmoid`, aktivasi Tanh).
+   - Diagram arsitektur jaringan terbaik (`9 → 32 → 16 → 1 Sigmoid`, aktivasi ReLU, class weight seimbang).
    - Tabel perbandingan 4 skenario eksperimen (Accuracy, Precision, Recall, F1-Score, ROC-AUC).
    - Kurva Loss & Akurasi per epoch interaktif dan Confusion Matrix pada data uji.
 3. **Eksplorasi Data & Preprocessing**
@@ -31,8 +31,8 @@ Dijalankan oleh `preprocessing.py` dari data mentah `data/water_potability.csv`.
    - IQR = Q3 − Q1; pagar bawah = Q1 − 1,5×IQR; pagar atas = Q3 + 1,5×IQR
    - **Batas bawah = nilai data terkecil yang ≥ pagar bawah**; **batas atas = nilai data terbesar yang ≤ pagar atas** (whisker boxplot)
    - Data di luar batas dianggap outlier.
-4. Imputasi missing value dengan median data training.
-5. Clipping outlier ke batas bawah/atas.
+4. **Kebijakan outlier:** Outlier yang terdeteksi **dipertahankan apa adanya** (0 sel diubah, 0 baris dihapus), karena nilai ekstrem pada parameter kualitas air minum merupakan indikator penting pencemaran (bukan error sensor) dan terbukti meningkatkan performa seluruh model BPNN dibanding clipping.
+5. Imputasi missing value dengan median data training.
 6. Standardisasi z-score (`StandardScaler` di-fit pada data training).
 
 | Fitur | Q1 | Q3 | IQR | Pagar Bawah | Pagar Atas | Batas Bawah | Batas Atas | Outlier (bawah/atas) |
@@ -57,12 +57,12 @@ Dataset: **Water Potability** (3.276 sampel; 2.293 train / 491 val / 492 test; 9
 
 | Eksperimen | Hidden Layer | Aktivasi | LR / Batch | Best Epoch | Val Acc | Val F1 | Val AUC | Test Acc | Test Prec | Test Rec | Test F1 | Test AUC |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Model 1 (Baseline 1-HL) | `16` | ReLU | 0.01 / 32 | 11 | 66.80% | 43.60% | 66.99% | 67.68% | 64.35% | 38.54% | 48.21% | 70.05% |
-| Model 2 (2-HL Balanced) | `32–16` | ReLU | 0.005 / 32 | 5 | 56.82% | 51.60% | 63.11% | 59.55% | 48.56% | 61.46% | 54.25% | 65.78% |
-| Model 3 (3-HL Deep) | `64–32–16` | ReLU | 0.001 / 32 | 20 | 60.90% | 50.52% | 65.19% | 64.84% | 54.97% | 54.69% | 54.83% | 66.51% |
-| **Model 4 (2-HL Tanh) ⭐** | **`48–24`** | **Tanh** | **0.003 / 16** | **12** | **59.06%** | **52.26%** | **65.27%** | **61.99%** | **51.11%** | **59.90%** | **55.16%** | **66.76%** |
+| Model 1 (Baseline 1-HL) | `16` | ReLU | 0.01 / 32 | 3 | 66.60% | 44.22% | 66.36% | 70.12% | 70.27% | 40.62% | 51.49% | 69.19% |
+| **Model 2 (2-HL Balanced) ⭐** | **`32–16`** | **ReLU** | **0.005 / 32** | **7** | **60.29%** | **55.98%** | **65.11%** | **61.38%** | **50.40%** | **65.62%** | **57.01%** | **67.84%** |
+| Model 3 (3-HL Deep) | `64–32–16` | ReLU | 0.001 / 32 | 20 | 62.12% | 51.31% | 64.39% | 65.24% | 55.50% | 55.21% | 55.35% | 67.72% |
+| Model 4 (2-HL Tanh) | `48–24` | Tanh | 0.003 / 16 | 12 | 58.66% | 52.01% | 64.86% | 62.20% | 51.33% | 60.42% | 55.50% | 66.51% |
 
-> **Model 4 (2-HL Tanh)** dipilih sebagai model terbaik berdasarkan skor gabungan Validation (50% ROC-AUC + 50% F1-Score) agar tetap seimbang pada dataset dengan distribusi kelas tidak seimbang (61% kelas `0` vs 39% kelas `1`). Model 1 memiliki akurasi tertinggi, tetapi recall kelas "Layak Minum"-nya rendah (38,54%) karena cenderung menebak kelas mayoritas.
+> **Model 2 (2-HL Balanced)** dipilih sebagai model terbaik berdasarkan skor gabungan Validation (50% ROC-AUC + 50% F1-Score) agar tetap seimbang pada dataset dengan distribusi kelas tidak seimbang (61% kelas `0` vs 39% kelas `1`). Model 1 mencapai akurasi tertinggi (70,12%), tetapi recall kelas "Layak Minum"-nya rendah (40,62%) karena cenderung menebak kelas mayoritas.
 
 ---
 

@@ -64,7 +64,7 @@
           </span>
           <h2 class="text-2xl font-bold mt-2">Uji Kelayakan Air Minum secara Instan</h2>
           <p class="text-sky-100 text-sm mt-1 max-w-2xl">
-            Masukkan 9 parameter kualitas air di bawah ini. Data otomatis melalui imputasi median, IQR clipping, dan StandardScaler sebelum diproses oleh model BPNN terbaik.
+            Masukkan 9 parameter kualitas air di bawah ini. Data otomatis melalui imputasi median (jika ada nilai kosong) dan StandardScaler, sementara nilai ekstrem/outlier dipertahankan apa adanya sebagai sinyal kualitas air sebelum diproses oleh model BPNN terbaik.
           </p>
         </div>
         <div class="bg-white/10 backdrop-blur rounded-xl px-4 py-3 text-sm shrink-0 border border-white/15">
@@ -298,11 +298,11 @@
           <img src="/preprocessing-assets/korelasi.png" alt="Korelasi Fitur" class="w-full rounded-lg border border-slate-100" />
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-          <h3 class="font-bold text-slate-900 text-sm mb-3">Boxplot Data Training Sebelum Penanganan Outlier</h3>
+          <h3 class="font-bold text-slate-900 text-sm mb-3">Boxplot Data Training Asli (Deteksi Outlier IQR)</h3>
           <img src="/preprocessing-assets/boxplot_sebelum.png" alt="Boxplot Sebelum" class="w-full rounded-lg border border-slate-100" />
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-          <h3 class="font-bold text-slate-900 text-sm mb-3">Boxplot Data Training Sesudah Imputasi &amp; Clipping</h3>
+          <h3 class="font-bold text-slate-900 text-sm mb-3">Boxplot Data Training Sesudah Imputasi (Outlier Dipertahankan)</h3>
           <img src="/preprocessing-assets/boxplot_sesudah.png" alt="Boxplot Sesudah" class="w-full rounded-lg border border-slate-100" />
         </div>
       </div>
@@ -332,7 +332,7 @@
           <div class="rounded-xl bg-sky-50 border border-sky-200 p-3 text-xs text-sky-900 mb-4 leading-relaxed">
             <strong>Cara hitung:</strong> IQR = Q3 &minus; Q1 &bull; Pagar bawah = Q1 &minus; 1,5&times;IQR &bull; Pagar atas = Q3 + 1,5&times;IQR<br/>
             <strong>Batas bawah</strong> = nilai data terkecil yang &ge; pagar bawah &bull; <strong>Batas atas</strong> = nilai data terbesar yang &le; pagar atas (whisker boxplot).<br/>
-            Data di luar batas = outlier, lalu di-<em>clipping</em> ke batas tersebut. Semua parameter dihitung hanya dari data training (tanpa data leakage).
+            <strong>Kebijakan:</strong> Outlier terdeteksi <strong>dipertahankan apa adanya</strong> (0 sel diubah, 0 baris dihapus) karena nilai ekstrem pada kualitas air minum merupakan indikator penting pencemaran (bukan <em>noise</em>) dan terbukti meningkatkan performa seluruh model BPNN. Semua parameter dihitung hanya dari data training (tanpa data leakage).
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-xs">

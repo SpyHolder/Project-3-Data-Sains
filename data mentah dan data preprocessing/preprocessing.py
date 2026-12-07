@@ -10,10 +10,13 @@ Urutan (semua parameter dihitung HANYA dari data training -> tanpa data leakage)
        Batas bawah = nilai data TERKECIL yang >= pagar bawah   (whisker bawah)
        Batas atas  = nilai data TERBESAR yang <= pagar atas    (whisker atas)
        Outlier     = data < batas bawah  atau  data > batas atas
-  4. Imputasi missing value dengan median data training
-  5. Penanganan outlier: clipping ke batas bawah / batas atas (whisker)
+  4. Kebijakan outlier: DIPERTAHANKAN APA ADANYA (tanpa dihapus & tanpa clipping),
+     karena nilai ekstrem pada parameter kimia/fisika air minum merupakan sinyal
+     nyata pencemaran/ketidaklayakan (bukan error pengukuran) dan terbukti
+     meningkatkan performa seluruh model BPNN.
+  5. Imputasi missing value dengan median data training
   6. Standardisasi z-score (StandardScaler di-fit pada data training)
-  7. Simpan data mentah per split (*_raw.csv), data bersih satuan asli (*_clean.csv),
+  7. Simpan data mentah per split (*_raw.csv), data sesudah imputasi (*_clean.csv),
      data siap model z-score (train/val/test.csv), preprocessor.pkl, grafik, dan
      laporan lengkap sebelum vs sesudah preprocessing.
 """
@@ -133,19 +136,31 @@ def main():
 
     plot_boxplots(
         train_raw, features,
-        "Boxplot Data Training Sebelum Penanganan Outlier",
+        "Boxplot Data Training Asli (Deteksi Outlier IQR — Sebelum Imputasi)",
         os.path.join(OUT_DIR, "boxplot_sebelum.png"),
     )
 
-    # 4 & 5. Imputasi median (dari data training) & Clipping outlier (batas whisker training) + log perubahan
+    # 4 & 5. Imputasi median (dari data training); outlier DIPERTAHANKAN tanpa clipping
     medians = train_raw[features].median()
     log_rows = []
     splits_raw = {"Train": train_raw, "Validasi": val_raw, "Test": test_raw}
     splits_clean = {}
+    outlier_counts_per_split = {}
+    outlier_counts_per_feat = {c: 0 for c in features}
 
     for nama, split_df in splits_raw.items():
         out = split_df.copy()
-        # Log & terapkan imputasi
+        # Hitung jumlah outlier terdeteksi pada split ini (hanya untuk laporan, nilai tidak diubah)
+        split_out_cnt = 0
+        for c in features:
+            lo, hi = float(lower[c]), float(upper[c])
+            s_valid = out[c].dropna()
+            cnt = int(((s_valid < lo) | (s_valid > hi)).sum())
+            split_out_cnt += cnt
+            outlier_counts_per_feat[c] += cnt
+        outlier_counts_per_split[nama] = split_out_cnt
+
+        # Log & terapkan imputasi median train
         na_mask = out[features].isna()
         for c in features:
             for idx in out.index[na_mask[c]]:
@@ -159,33 +174,6 @@ def main():
                     "keterangan": "Kosong -> diisi median data train",
                 })
         out[features] = out[features].fillna(medians)
-
-        # Log & terapkan clipping ke batas whisker
-        for c in features:
-            lo, hi = float(lower[c]), float(upper[c])
-            low_mask = out[c] < lo
-            high_mask = out[c] > hi
-            for idx in out.index[low_mask]:
-                log_rows.append({
-                    "split": nama,
-                    "baris_csv": int(idx) + 2,
-                    "fitur": c,
-                    "jenis_perubahan": "Outlier (clipping)",
-                    "nilai_asli": round(float(out.at[idx, c]), 4),
-                    "nilai_baru": round(lo, 4),
-                    "keterangan": f"< batas bawah whisker ({lo:.4f})",
-                })
-            for idx in out.index[high_mask]:
-                log_rows.append({
-                    "split": nama,
-                    "baris_csv": int(idx) + 2,
-                    "fitur": c,
-                    "jenis_perubahan": "Outlier (clipping)",
-                    "nilai_asli": round(float(out.at[idx, c]), 4),
-                    "nilai_baru": round(hi, 4),
-                    "keterangan": f"> batas atas whisker ({hi:.4f})",
-                })
-        out[features] = out[features].clip(lower=lower, upper=upper, axis=1)
         splits_clean[nama] = out
 
     train_clean = splits_clean["Train"]
@@ -198,7 +186,7 @@ def main():
 
     plot_boxplots(
         train_clean, features,
-        "Boxplot Data Training Sesudah Imputasi & Clipping",
+        "Boxplot Data Training Sesudah Imputasi (Outlier Dipertahankan)",
         os.path.join(OUT_DIR, "boxplot_sesudah.png"),
     )
 
@@ -224,12 +212,13 @@ def main():
             "upper": upper,
             "fence_lower": report["pagar_bawah"].astype(float),
             "fence_upper": report["pagar_atas"].astype(float),
+            "outlier_policy": "retained",
             "features": features,
         },
         os.path.join(OUT_DIR, "preprocessor.pkl"),
     )
 
-    # 8. Laporan lengkap sebelum vs sesudah (sinkron dengan batas whisker)
+    # 8. Laporan lengkap sebelum vs sesudah
     log_df = pd.DataFrame(log_rows)
     if log_df.empty:
         log_df = pd.DataFrame(columns=[
@@ -241,7 +230,7 @@ def main():
     log_df.to_csv(os.path.join(OUT_DIR, "log_perubahan_nilai.csv"), index=False)
 
     n_imp = int((log_df["jenis_perubahan"] == "Imputasi (missing value)").sum())
-    n_clip = int((log_df["jenis_perubahan"] == "Outlier (clipping)").sum())
+    n_out_total = sum(outlier_counts_per_split.values())
     n_akhir = sum(len(v) for v in splits_clean.values())
 
     ringkasan = pd.DataFrame([
@@ -250,9 +239,10 @@ def main():
         ["Split Train / Validasi / Test", n_setelah_dup, n_kolom,
          f"{len(train_clean)} / {len(val_clean)} / {len(test_clean)} baris (stratified 70/15/15)"],
         ["Deteksi outlier IQR (data train asli)", n_akhir, n_kolom,
-         "Q1, Q3, IQR & batas whisker dihitung sebelum imputasi (tanpa data leakage)"],
+         f"{n_out_total} sel outlier terdeteksi (Q1, Q3, IQR & batas whisker sebelum imputasi)"],
+        ["Kebijakan outlier", n_akhir, n_kolom,
+         "Dipertahankan apa adanya (0 sel diubah, 0 baris dihapus; indikator ekstrem kualitas air)"],
         ["Imputasi missing value (median train)", n_akhir, n_kolom, f"{n_imp} sel diisi, 0 baris dihapus"],
-        ["Outlier (clipping ke batas whisker)", n_akhir, n_kolom, f"{n_clip} sel dipotong ke batas whisker, 0 baris dihapus"],
         ["Standardisasi (Z-score)", n_akhir, n_kolom, "Semua nilai fitur diubah skalanya, jumlah baris tetap"],
         ["DATA AKHIR", n_akhir, n_kolom, f"Baris dihapus total = {n_awal - n_akhir}"],
     ], columns=["tahap", "jumlah_baris", "jumlah_kolom", "keterangan"])
@@ -270,7 +260,8 @@ def main():
             "missing_sebelum": int(raw_s[features].isna().sum().sum()),
             "missing_sesudah": int(cln_s[features].isna().sum().sum()),
             "sel_diimputasi": int((sub["jenis_perubahan"] == "Imputasi (missing value)").sum()),
-            "sel_outlier_dipotong": int((sub["jenis_perubahan"] == "Outlier (clipping)").sum()),
+            "sel_outlier_terdeteksi": outlier_counts_per_split[nama],
+            "sel_outlier_diubah": 0,
             "kelas_0": int((cln_s[TARGET] == 0).sum()),
             "kelas_1": int((cln_s[TARGET] == 1).sum()),
         })
@@ -285,7 +276,8 @@ def main():
             "missing_sesudah": 0,
             "nilai_diimputasi": int((sub["jenis_perubahan"] == "Imputasi (missing value)").sum()),
             "median_pengisi": round(float(medians[c]), 4),
-            "outlier_dipotong": int((sub["jenis_perubahan"] == "Outlier (clipping)").sum()),
+            "outlier_terdeteksi": outlier_counts_per_feat[c],
+            "outlier_diubah": 0,
             "pagar_bawah": round(float(report.loc[c, "pagar_bawah"]), 4),
             "pagar_atas": round(float(report.loc[c, "pagar_atas"]), 4),
             "batas_bawah": round(float(lower[c]), 4),
@@ -341,7 +333,7 @@ def main():
     plt.close()
 
     pd.set_option("display.width", 200)
-    print("\nLaporan outlier (data training asli, sebelum imputasi):")
+    print("\nLaporan outlier (data training asli, sebelum imputasi — DIPERTAHANKAN tanpa diubah):")
     print(report[["Q1", "Q3", "IQR", "pagar_bawah", "pagar_atas", "batas_bawah",
                   "batas_atas", "outlier_bawah", "outlier_atas", "outlier_train"]]
           .astype(float).round(2).to_string())

@@ -1,6 +1,5 @@
 split,baris_csv,fitur,jenis_perubahan,nilai_asli,nilai_baru,keterangan
 Test,3,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Test,10,Hardness,Outlier (clipping),118.9886,119.0282,< batas bawah whisker (119.0282)
 Test,10,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,13,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,15,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -17,7 +16,6 @@ Test,148,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,159,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,162,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,162,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Test,189,Hardness,Outlier (clipping),284.0984,274.8284,> batas atas whisker (274.8284)
 Test,189,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,199,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,203,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -25,29 +23,16 @@ Test,203,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi media
 Test,203,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,219,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,247,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Test,247,Trihalomethanes,Outlier (clipping),18.4,23.1366,< batas bawah whisker (23.1366)
 Test,247,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Test,287,Chloramines,Outlier (clipping),0.5304,3.195,< batas bawah whisker (3.1950)
 Test,287,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,302,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Test,306,Chloramines,Outlier (clipping),12.3633,11.0,> batas atas whisker (11.0000)
 Test,306,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,309,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Test,335,Organic_carbon,Outlier (clipping),5.3153,5.512,< batas bawah whisker (5.5120)
 Test,336,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,346,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Test,353,Chloramines,Outlier (clipping),13.127,11.0,> batas atas whisker (11.0000)
-Test,353,Sulfate,Outlier (clipping),182.3974,229.5756,< batas bawah whisker (229.5756)
-Test,367,Sulfate,Outlier (clipping),187.4241,229.5756,< batas bawah whisker (229.5756)
 Test,370,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Test,380,Solids,Outlier (clipping),45249.449,44376.1874,> batas atas whisker (44376.1874)
-Test,381,Hardness,Outlier (clipping),73.4922,119.0282,< batas bawah whisker (119.0282)
-Test,384,Turbidity,Outlier (clipping),6.4942,6.073,> batas atas whisker (6.0730)
-Test,400,Hardness,Outlier (clipping),281.5822,274.8284,> batas atas whisker (274.8284)
 Test,400,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,403,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Test,407,Hardness,Outlier (clipping),286.2018,274.8284,> batas atas whisker (274.8284)
-Test,407,Solids,Outlier (clipping),46931.8843,44376.1874,> batas atas whisker (44376.1874)
 Test,407,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,446,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,475,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -69,10 +54,7 @@ Test,718,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data 
 Test,754,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,764,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,777,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Test,788,Sulfate,Outlier (clipping),211.8516,229.5756,< batas bawah whisker (229.5756)
 Test,788,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Test,812,Sulfate,Outlier (clipping),444.3757,440.6355,> batas atas whisker (440.6355)
-Test,812,ph,Outlier (clipping),0.9899,3.1487,< batas bawah whisker (3.1487)
 Test,817,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,859,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,872,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -86,24 +68,16 @@ Test,1003,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data
 Test,1003,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,1011,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,1011,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Test,1025,ph,Outlier (clipping),11.0279,10.9331,> batas atas whisker (10.9331)
 Test,1031,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Test,1070,Solids,Outlier (clipping),55334.7028,44376.1874,> batas atas whisker (44376.1874)
 Test,1071,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Test,1075,Turbidity,Outlier (clipping),6.3892,6.073,> batas atas whisker (6.0730)
 Test,1094,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,1150,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,1156,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Test,1158,Trihalomethanes,Outlier (clipping),116.1616,108.8496,> batas atas whisker (108.8496)
 Test,1217,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Test,1233,ph,Outlier (clipping),2.6908,3.1487,< batas bawah whisker (3.1487)
 Test,1248,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,1255,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Test,1271,Conductivity,Outlier (clipping),660.2549,657.5704,> batas atas whisker (657.5704)
 Test,1271,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,1272,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Test,1297,Conductivity,Outlier (clipping),666.6906,657.5704,> batas atas whisker (657.5704)
-Test,1304,Solids,Outlier (clipping),44896.9841,44376.1874,> batas atas whisker (44376.1874)
 Test,1304,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,1309,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,1342,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -123,11 +97,7 @@ Test,1478,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi medi
 Test,1491,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,1516,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,1522,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Test,1527,Hardness,Outlier (clipping),108.6991,119.0282,< batas bawah whisker (119.0282)
 Test,1527,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Test,1538,Hardness,Outlier (clipping),106.3801,119.0282,< batas bawah whisker (119.0282)
-Test,1538,Organic_carbon,Outlier (clipping),5.2182,5.512,< batas bawah whisker (5.5120)
-Test,1538,Sulfate,Outlier (clipping),441.5877,440.6355,> batas atas whisker (440.6355)
 Test,1543,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,1555,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,1560,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -145,41 +115,31 @@ Test,1751,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data
 Test,1751,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,1757,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,1765,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Test,1768,Sulfate,Outlier (clipping),445.3595,440.6355,> batas atas whisker (440.6355)
-Test,1769,Trihalomethanes,Outlier (clipping),22.2193,23.1366,< batas bawah whisker (23.1366)
 Test,1781,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,1790,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Test,1794,Organic_carbon,Outlier (clipping),28.3,23.108,> batas atas whisker (23.1080)
 Test,1794,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,1794,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,1796,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,1808,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Test,1849,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,1854,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Test,1861,Hardness,Outlier (clipping),117.0573,119.0282,< batas bawah whisker (119.0282)
 Test,1866,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,1913,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,1924,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,1929,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Test,1929,Turbidity,Outlier (clipping),1.6598,1.8997,< batas bawah whisker (1.8997)
 Test,1929,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,1959,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,1959,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Test,1978,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Test,2038,Turbidity,Outlier (clipping),6.0838,6.073,> batas atas whisker (6.0730)
 Test,2040,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2040,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Test,2058,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Test,2059,Organic_carbon,Outlier (clipping),24.7554,23.108,> batas atas whisker (23.1080)
 Test,2066,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2069,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Test,2084,Organic_carbon,Outlier (clipping),5.1885,5.512,< batas bawah whisker (5.5120)
 Test,2108,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2114,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Test,2123,Trihalomethanes,Outlier (clipping),15.6849,23.1366,< batas bawah whisker (23.1366)
 Test,2148,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Test,2150,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Test,2167,ph,Outlier (clipping),2.8036,3.1487,< batas bawah whisker (3.1487)
 Test,2171,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2175,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2175,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -195,16 +155,11 @@ Test,2281,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data
 Test,2297,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2297,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,2298,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Test,2302,Chloramines,Outlier (clipping),2.4986,3.195,< batas bawah whisker (3.1950)
-Test,2302,ph,Outlier (clipping),2.9744,3.1487,< batas bawah whisker (3.1487)
 Test,2315,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Test,2346,Chloramines,Outlier (clipping),11.1016,11.0,> batas atas whisker (11.0000)
-Test,2352,Chloramines,Outlier (clipping),1.3909,3.195,< batas bawah whisker (3.1950)
 Test,2360,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2363,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2368,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2413,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Test,2420,Hardness,Outlier (clipping),116.9055,119.0282,< batas bawah whisker (119.0282)
 Test,2420,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2420,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,2422,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -217,34 +172,24 @@ Test,2495,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,2497,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,2546,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2551,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Test,2556,Turbidity,Outlier (clipping),6.0996,6.073,> batas atas whisker (6.0730)
 Test,2556,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,2585,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,2610,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Test,2615,Chloramines,Outlier (clipping),11.2244,11.0,> batas atas whisker (11.0000)
 Test,2615,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2647,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Test,2650,Hardness,Outlier (clipping),113.0245,119.0282,< batas bawah whisker (119.0282)
 Test,2650,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2657,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2662,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Test,2669,Turbidity,Outlier (clipping),1.8726,1.8997,< batas bawah whisker (1.8997)
-Test,2672,Hardness,Outlier (clipping),274.9688,274.8284,> batas atas whisker (274.8284)
 Test,2672,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Test,2699,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Test,2706,Conductivity,Outlier (clipping),753.3426,657.5704,> batas atas whisker (657.5704)
 Test,2710,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Test,2719,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,2737,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Test,2744,Hardness,Outlier (clipping),113.176,119.0282,< batas bawah whisker (119.0282)
-Test,2744,Trihalomethanes,Outlier (clipping),23.0758,23.1366,< batas bawah whisker (23.1366)
 Test,2744,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,2755,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2757,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Test,2759,Turbidity,Outlier (clipping),6.3077,6.073,> batas atas whisker (6.0730)
 Test,2765,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2765,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Test,2777,Hardness,Outlier (clipping),114.4639,119.0282,< batas bawah whisker (119.0282)
 Test,2786,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2791,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2791,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
@@ -253,30 +198,23 @@ Test,2809,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,2816,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,2833,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2877,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Test,2897,ph,Outlier (clipping),13.3499,10.9331,> batas atas whisker (10.9331)
 Test,2898,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,2906,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2906,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,2909,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2915,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2930,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Test,2930,ph,Outlier (clipping),0.9756,3.1487,< batas bawah whisker (3.1487)
 Test,2957,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,2957,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,2963,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,2998,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,3001,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Test,3019,ph,Outlier (clipping),11.4969,10.9331,> batas atas whisker (10.9331)
 Test,3072,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,3074,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Test,3101,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,3115,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Test,3132,Solids,Outlier (clipping),50793.8989,44376.1874,> batas atas whisker (44376.1874)
-Test,3144,Conductivity,Outlier (clipping),674.4435,657.5704,> batas atas whisker (657.5704)
 Test,3144,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,3160,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Test,3164,Solids,Outlier (clipping),53735.8992,44376.1874,> batas atas whisker (44376.1874)
-Test,3181,Hardness,Outlier (clipping),94.909,119.0282,< batas bawah whisker (119.0282)
 Test,3184,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,3185,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Test,3201,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -288,51 +226,39 @@ Test,3249,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data
 Test,3254,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,4,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,11,ph,Outlier (clipping),11.1803,10.9331,> batas atas whisker (10.9331)
-Train,20,Hardness,Outlier (clipping),279.3572,274.8284,> batas atas whisker (274.8284)
 Train,20,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,25,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,29,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,30,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,31,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,33,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,34,Hardness,Outlier (clipping),117.7912,119.0282,< batas bawah whisker (119.0282)
 Train,40,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,40,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,45,Organic_carbon,Outlier (clipping),23.9176,23.108,> batas atas whisker (23.1080)
 Train,46,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,47,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,50,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,53,Hardness,Outlier (clipping),100.4576,119.0282,< batas bawah whisker (119.0282)
 Train,57,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,60,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,61,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,61,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,63,Trihalomethanes,Outlier (clipping),17.9157,23.1366,< batas bawah whisker (23.1366)
 Train,64,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,64,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,65,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,67,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,68,Conductivity,Outlier (clipping),669.7251,657.5704,> batas atas whisker (657.5704)
-Train,69,Hardness,Outlier (clipping),103.4648,119.0282,< batas bawah whisker (119.0282)
 Train,69,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,69,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,70,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,73,Hardness,Outlier (clipping),116.2993,119.0282,< batas bawah whisker (119.0282)
 Train,75,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,76,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,77,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,82,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,82,ph,Outlier (clipping),1.8445,3.1487,< batas bawah whisker (3.1487)
 Train,83,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,83,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,87,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,90,Hardness,Outlier (clipping),300.2925,274.8284,> batas atas whisker (274.8284)
 Train,92,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,94,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,103,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,106,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,106,ph,Outlier (clipping),2.612,3.1487,< batas bawah whisker (3.1487)
 Train,108,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,112,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,116,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -341,15 +267,10 @@ Train,120,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi medi
 Train,125,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,128,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,130,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,130,Trihalomethanes,Outlier (clipping),110.7393,108.8496,> batas atas whisker (108.8496)
-Train,130,ph,Outlier (clipping),11.1807,10.9331,> batas atas whisker (10.9331)
-Train,142,Conductivity,Outlier (clipping),672.557,657.5704,> batas atas whisker (657.5704)
 Train,142,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,143,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,143,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,143,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,144,Solids,Outlier (clipping),46140.1268,44376.1874,> batas atas whisker (44376.1874)
-Train,158,Hardness,Outlier (clipping),281.2687,274.8284,> batas atas whisker (274.8284)
 Train,158,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,160,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,166,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -365,46 +286,26 @@ Train,197,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data
 Train,200,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,205,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,206,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,206,ph,Outlier (clipping),11.2678,10.9331,> batas atas whisker (10.9331)
 Train,213,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,215,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,216,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,217,Hardness,Outlier (clipping),105.8593,119.0282,< batas bawah whisker (119.0282)
 Train,217,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,217,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,220,Hardness,Outlier (clipping),276.7336,274.8284,> batas atas whisker (274.8284)
 Train,222,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,229,Hardness,Outlier (clipping),112.8203,119.0282,< batas bawah whisker (119.0282)
-Train,229,Organic_carbon,Outlier (clipping),23.3995,23.108,> batas atas whisker (23.1080)
 Train,238,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,239,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,244,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,249,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,254,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,254,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,255,Sulfate,Outlier (clipping),187.1707,229.5756,< batas bawah whisker (229.5756)
 Train,259,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,260,Hardness,Outlier (clipping),98.7716,119.0282,< batas bawah whisker (119.0282)
-Train,262,Hardness,Outlier (clipping),280.0824,274.8284,> batas atas whisker (274.8284)
-Train,264,Hardness,Outlier (clipping),278.5851,274.8284,> batas atas whisker (274.8284)
-Train,265,Hardness,Outlier (clipping),47.432,119.0282,< batas bawah whisker (119.0282)
 Train,265,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Train,265,ph,Outlier (clipping),13.1754,10.9331,> batas atas whisker (10.9331)
 Train,269,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,274,Chloramines,Outlier (clipping),12.58,11.0,> batas atas whisker (11.0000)
-Train,274,Sulfate,Outlier (clipping),192.0336,229.5756,< batas bawah whisker (229.5756)
 Train,276,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,277,Chloramines,Outlier (clipping),13.0438,11.0,> batas atas whisker (11.0000)
-Train,277,Hardness,Outlier (clipping),280.0897,274.8284,> batas atas whisker (274.8284)
-Train,277,Sulfate,Outlier (clipping),180.2067,229.5756,< batas bawah whisker (229.5756)
 Train,279,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,280,Hardness,Outlier (clipping),81.7109,119.0282,< batas bawah whisker (119.0282)
 Train,284,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,284,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Train,285,Solids,Outlier (clipping),48621.564,44376.1874,> batas atas whisker (44376.1874)
 Train,288,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,289,Chloramines,Outlier (clipping),12.9122,11.0,> batas atas whisker (11.0000)
-Train,289,Solids,Outlier (clipping),46113.9575,44376.1874,> batas atas whisker (44376.1874)
 Train,289,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,295,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,297,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -413,51 +314,31 @@ Train,300,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data
 Train,305,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,307,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,308,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,311,Hardness,Outlier (clipping),113.8311,119.0282,< batas bawah whisker (119.0282)
-Train,312,Solids,Outlier (clipping),44506.4416,44376.1874,> batas atas whisker (44376.1874)
 Train,312,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,314,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,317,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,319,Hardness,Outlier (clipping),77.4596,119.0282,< batas bawah whisker (119.0282)
-Train,319,ph,Outlier (clipping),11.3018,10.9331,> batas atas whisker (10.9331)
 Train,320,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,322,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,323,Hardness,Outlier (clipping),307.706,274.8284,> batas atas whisker (274.8284)
 Train,323,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,326,Chloramines,Outlier (clipping),11.1708,11.0,> batas atas whisker (11.0000)
 Train,327,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,328,Hardness,Outlier (clipping),275.7671,274.8284,> batas atas whisker (274.8284)
 Train,328,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,332,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,332,Trihalomethanes,Outlier (clipping),8.1759,23.1366,< batas bawah whisker (23.1366)
 Train,333,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,338,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,339,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,343,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,344,Conductivity,Outlier (clipping),695.3695,657.5704,> batas atas whisker (657.5704)
-Train,344,Hardness,Outlier (clipping),282.739,274.8284,> batas atas whisker (274.8284)
 Train,345,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,347,Sulfate,Outlier (clipping),444.9706,440.6355,> batas atas whisker (440.6355)
-Train,348,Hardness,Outlier (clipping),278.1475,274.8284,> batas atas whisker (274.8284)
-Train,349,Hardness,Outlier (clipping),323.124,274.8284,> batas atas whisker (274.8284)
 Train,349,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,356,Hardness,Outlier (clipping),311.384,274.8284,> batas atas whisker (274.8284)
 Train,356,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,356,ph,Outlier (clipping),2.7985,3.1487,< batas bawah whisker (3.1487)
-Train,359,Sulfate,Outlier (clipping),217.0006,229.5756,< batas bawah whisker (229.5756)
 Train,359,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,362,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,366,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,368,Hardness,Outlier (clipping),291.4619,274.8284,> batas atas whisker (274.8284)
-Train,368,Solids,Outlier (clipping),52318.9173,44376.1874,> batas atas whisker (44376.1874)
 Train,368,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,371,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,375,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,376,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,376,Trihalomethanes,Outlier (clipping),20.3378,23.1366,< batas bawah whisker (23.1366)
 Train,379,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,379,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,387,Sulfate,Outlier (clipping),209.4711,229.5756,< batas bawah whisker (229.5756)
 Train,388,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,389,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,389,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
@@ -471,19 +352,14 @@ Train,412,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data
 Train,412,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,413,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,420,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Train,422,Organic_carbon,Outlier (clipping),23.3733,23.108,> batas atas whisker (23.1080)
 Train,426,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,436,Chloramines,Outlier (clipping),12.0625,11.0,> batas atas whisker (11.0000)
 Train,437,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,439,Chloramines,Outlier (clipping),2.9814,3.195,< batas bawah whisker (3.1950)
 Train,440,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,442,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,443,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,444,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,448,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,452,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,456,Chloramines,Outlier (clipping),2.9937,3.195,< batas bawah whisker (3.1950)
-Train,458,Chloramines,Outlier (clipping),11.5862,11.0,> batas atas whisker (11.0000)
 Train,458,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,464,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,469,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -492,7 +368,6 @@ Train,476,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data
 Train,476,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,480,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,490,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,494,Turbidity,Outlier (clipping),6.739,6.073,> batas atas whisker (6.0730)
 Train,494,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,495,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,496,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -501,7 +376,6 @@ Train,501,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,504,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,508,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,509,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,511,Chloramines,Outlier (clipping),1.684,3.195,< batas bawah whisker (3.1950)
 Train,511,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,512,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,514,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -510,21 +384,16 @@ Train,519,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,521,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,522,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,527,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,533,Trihalomethanes,Outlier (clipping),120.0301,108.8496,> batas atas whisker (108.8496)
-Train,536,Chloramines,Outlier (clipping),11.5432,11.0,> batas atas whisker (11.0000)
 Train,538,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,542,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,544,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,545,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Train,548,Solids,Outlier (clipping),49074.7304,44376.1874,> batas atas whisker (44376.1874)
-Train,551,Chloramines,Outlier (clipping),11.2087,11.0,> batas atas whisker (11.0000)
 Train,551,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,551,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,555,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,556,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,556,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,557,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,560,Organic_carbon,Outlier (clipping),23.5148,23.108,> batas atas whisker (23.1080)
 Train,560,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,566,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,570,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -533,23 +402,19 @@ Train,573,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data
 Train,576,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,581,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,582,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Train,585,Solids,Outlier (clipping),44652.3639,44376.1874,> batas atas whisker (44376.1874)
 Train,591,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,592,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,594,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,595,Turbidity,Outlier (clipping),1.6806,1.8997,< batas bawah whisker (1.8997)
 Train,598,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,601,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,602,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,604,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,606,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,610,Chloramines,Outlier (clipping),11.2515,11.0,> batas atas whisker (11.0000)
 Train,610,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,610,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,611,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,612,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,612,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,615,Solids,Outlier (clipping),44868.4584,44376.1874,> batas atas whisker (44376.1874)
 Train,615,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,616,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,616,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -575,13 +440,10 @@ Train,648,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data
 Train,648,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,648,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,652,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,653,Chloramines,Outlier (clipping),2.7508,3.195,< batas bawah whisker (3.1950)
 Train,653,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,653,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,663,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,667,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,668,Chloramines,Outlier (clipping),2.5776,3.195,< batas bawah whisker (3.1950)
-Train,668,Solids,Outlier (clipping),52060.2268,44376.1874,> batas atas whisker (44376.1874)
 Train,668,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,670,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,670,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
@@ -590,28 +452,21 @@ Train,673,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data
 Train,673,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,674,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,680,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,682,Sulfate,Outlier (clipping),223.2358,229.5756,< batas bawah whisker (229.5756)
 Train,685,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,686,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,687,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Train,694,ph,Outlier (clipping),1.757,3.1487,< batas bawah whisker (3.1487)
 Train,695,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,696,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,700,Organic_carbon,Outlier (clipping),23.5696,23.108,> batas atas whisker (23.1080)
-Train,700,Trihalomethanes,Outlier (clipping),19.1752,23.1366,< batas bawah whisker (23.1366)
 Train,701,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,702,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,705,Sulfate,Outlier (clipping),224.2125,229.5756,< batas bawah whisker (229.5756)
 Train,711,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,711,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,714,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,715,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,721,Trihalomethanes,Outlier (clipping),21.3553,23.1366,< batas bawah whisker (23.1366)
 Train,721,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,722,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,724,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,725,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,728,ph,Outlier (clipping),0.2275,3.1487,< batas bawah whisker (3.1487)
 Train,731,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,734,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,739,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -624,24 +479,18 @@ Train,751,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,753,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,755,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,758,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,759,Chloramines,Outlier (clipping),12.2794,11.0,> batas atas whisker (11.0000)
 Train,759,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,760,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,766,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,766,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,768,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,773,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,774,Chloramines,Outlier (clipping),2.8661,3.195,< batas bawah whisker (3.1950)
 Train,776,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,778,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,785,ph,Outlier (clipping),11.8981,10.9331,> batas atas whisker (10.9331)
-Train,791,Turbidity,Outlier (clipping),1.8125,1.8997,< batas bawah whisker (1.8997)
 Train,798,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,798,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,800,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Train,808,Chloramines,Outlier (clipping),2.8625,3.195,< batas bawah whisker (3.1950)
 Train,810,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,816,Chloramines,Outlier (clipping),11.3028,11.0,> batas atas whisker (11.0000)
 Train,819,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,821,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,822,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -687,7 +536,6 @@ Train,940,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,943,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,950,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,953,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,953,Trihalomethanes,Outlier (clipping),18.1012,23.1366,< batas bawah whisker (23.1366)
 Train,960,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,965,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,972,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -697,9 +545,7 @@ Train,974,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data
 Train,984,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,986,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,987,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,989,Solids,Outlier (clipping),48002.0846,44376.1874,> batas atas whisker (44376.1874)
 Train,990,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,992,Turbidity,Outlier (clipping),6.3574,6.073,> batas atas whisker (6.0730)
 Train,993,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,994,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,994,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
@@ -715,31 +561,23 @@ Train,1023,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1027,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1029,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1029,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1033,Solids,Outlier (clipping),56867.8592,44376.1874,> batas atas whisker (44376.1874)
 Train,1033,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1044,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,1045,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1057,Organic_carbon,Outlier (clipping),23.9525,23.108,> batas atas whisker (23.1080)
 Train,1057,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1059,Chloramines,Outlier (clipping),11.0865,11.0,> batas atas whisker (11.0000)
 Train,1063,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1066,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1067,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1074,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1077,Trihalomethanes,Outlier (clipping),17.0007,23.1366,< batas bawah whisker (23.1366)
 Train,1077,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1080,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1086,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1090,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1091,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1095,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1098,Solids,Outlier (clipping),45141.686,44376.1874,> batas atas whisker (44376.1874)
 Train,1098,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1102,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1103,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1108,Chloramines,Outlier (clipping),2.7417,3.195,< batas bawah whisker (3.1950)
-Train,1108,Solids,Outlier (clipping),44586.8127,44376.1874,> batas atas whisker (44376.1874)
-Train,1108,Sulfate,Outlier (clipping),219.1489,229.5756,< batas bawah whisker (229.5756)
 Train,1110,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,1111,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1113,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -747,7 +585,6 @@ Train,1117,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median dat
 Train,1118,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1118,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1119,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1125,Trihalomethanes,Outlier (clipping),8.577,23.1366,< batas bawah whisker (23.1366)
 Train,1127,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1130,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1133,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -759,10 +596,8 @@ Train,1142,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1146,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1154,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1159,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1159,Trihalomethanes,Outlier (clipping),118.3573,108.8496,> batas atas whisker (108.8496)
 Train,1159,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1162,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1164,ph,Outlier (clipping),11.2445,10.9331,> batas atas whisker (10.9331)
 Train,1167,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1169,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1171,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -770,11 +605,7 @@ Train,1171,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1174,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1181,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1182,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1188,Solids,Outlier (clipping),56351.3963,44376.1874,> batas atas whisker (44376.1874)
-Train,1188,Sulfate,Outlier (clipping),219.5534,229.5756,< batas bawah whisker (229.5756)
 Train,1190,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1191,Sulfate,Outlier (clipping),227.3485,229.5756,< batas bawah whisker (229.5756)
-Train,1194,Chloramines,Outlier (clipping),11.1431,11.0,> batas atas whisker (11.0000)
 Train,1194,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1198,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1201,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -803,38 +634,29 @@ Train,1268,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1270,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1275,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1284,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1289,Organic_carbon,Outlier (clipping),5.3624,5.512,< batas bawah whisker (5.5120)
 Train,1289,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1292,Turbidity,Outlier (clipping),1.4961,1.8997,< batas bawah whisker (1.8997)
 Train,1293,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1294,Sulfate,Outlier (clipping),455.4512,440.6355,> batas atas whisker (440.6355)
 Train,1294,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1295,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1296,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1300,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,1301,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1305,ph,Outlier (clipping),12.2469,10.9331,> batas atas whisker (10.9331)
 Train,1306,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1307,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1310,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1311,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1318,Trihalomethanes,Outlier (clipping),114.2087,108.8496,> batas atas whisker (108.8496)
 Train,1321,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1323,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1329,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1331,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1332,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Train,1334,Solids,Outlier (clipping),45166.9121,44376.1874,> batas atas whisker (44376.1874)
 Train,1337,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1340,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1341,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1341,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1343,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1355,ph,Outlier (clipping),11.5349,10.9331,> batas atas whisker (10.9331)
 Train,1357,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Train,1361,Organic_carbon,Outlier (clipping),23.136,23.108,> batas atas whisker (23.1080)
 Train,1364,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1368,Sulfate,Outlier (clipping),203.4445,229.5756,< batas bawah whisker (229.5756)
 Train,1369,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1370,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1372,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -842,11 +664,9 @@ Train,1374,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median dat
 Train,1376,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1380,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1385,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1386,Conductivity,Outlier (clipping),181.4838,210.3192,< batas bawah whisker (210.3192)
 Train,1386,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1390,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,1391,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1392,Organic_carbon,Outlier (clipping),4.3719,5.512,< batas bawah whisker (5.5120)
 Train,1394,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1397,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1398,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -854,7 +674,6 @@ Train,1399,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi med
 Train,1400,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1400,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1407,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Train,1414,Sulfate,Outlier (clipping),442.7614,440.6355,> batas atas whisker (440.6355)
 Train,1415,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1415,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1420,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -865,18 +684,15 @@ Train,1431,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1432,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1434,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1445,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1447,Solids,Outlier (clipping),45166.6394,44376.1874,> batas atas whisker (44376.1874)
 Train,1447,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1448,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1448,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Train,1449,Organic_carbon,Outlier (clipping),4.8616,5.512,< batas bawah whisker (5.5120)
 Train,1451,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1451,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,1456,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1458,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,1458,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1459,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1464,Solids,Outlier (clipping),45939.6892,44376.1874,> batas atas whisker (44376.1874)
 Train,1465,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1466,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1470,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -887,7 +703,6 @@ Train,1485,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1487,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1488,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1489,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1492,Hardness,Outlier (clipping),306.6275,274.8284,> batas atas whisker (274.8284)
 Train,1497,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,1498,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1500,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -898,28 +713,17 @@ Train,1511,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median dat
 Train,1519,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1521,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1523,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1525,Sulfate,Outlier (clipping),206.2472,229.5756,< batas bawah whisker (229.5756)
 Train,1528,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1529,Solids,Outlier (clipping),46718.556,44376.1874,> batas atas whisker (44376.1874)
 Train,1531,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1537,Hardness,Outlier (clipping),287.3702,274.8284,> batas atas whisker (274.8284)
 Train,1537,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1537,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1539,Chloramines,Outlier (clipping),11.1292,11.0,> batas atas whisker (11.0000)
-Train,1539,Sulfate,Outlier (clipping),475.7375,440.6355,> batas atas whisker (440.6355)
-Train,1544,Hardness,Outlier (clipping),97.2809,119.0282,< batas bawah whisker (119.0282)
 Train,1547,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1553,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1556,Solids,Outlier (clipping),56488.6724,44376.1874,> batas atas whisker (44376.1874)
-Train,1556,Sulfate,Outlier (clipping),129.0,229.5756,< batas bawah whisker (229.5756)
-Train,1558,Solids,Outlier (clipping),45243.029,44376.1874,> batas atas whisker (44376.1874)
 Train,1558,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1559,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1564,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1565,Sulfate,Outlier (clipping),462.4742,440.6355,> batas atas whisker (440.6355)
 Train,1565,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,1565,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1566,Hardness,Outlier (clipping),283.9973,274.8284,> batas atas whisker (274.8284)
 Train,1569,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1569,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1570,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -932,7 +736,6 @@ Train,1587,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median dat
 Train,1587,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,1600,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1604,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1607,Sulfate,Outlier (clipping),476.5397,440.6355,> batas atas whisker (440.6355)
 Train,1609,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1613,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1614,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
@@ -944,12 +747,8 @@ Train,1639,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1640,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1642,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1647,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1651,Hardness,Outlier (clipping),98.4529,119.0282,< batas bawah whisker (119.0282)
-Train,1652,Hardness,Outlier (clipping),116.062,119.0282,< batas bawah whisker (119.0282)
 Train,1652,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1655,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1664,Sulfate,Outlier (clipping),225.5166,229.5756,< batas bawah whisker (229.5756)
-Train,1665,Organic_carbon,Outlier (clipping),4.4731,5.512,< batas bawah whisker (5.5120)
 Train,1665,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1668,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1668,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -959,23 +758,18 @@ Train,1675,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median dat
 Train,1676,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1677,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1678,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1679,Organic_carbon,Outlier (clipping),23.2343,23.108,> batas atas whisker (23.1080)
 Train,1682,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1683,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1684,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1684,Turbidity,Outlier (clipping),1.6876,1.8997,< batas bawah whisker (1.8997)
 Train,1685,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1688,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1691,Organic_carbon,Outlier (clipping),5.0517,5.512,< batas bawah whisker (5.5120)
 Train,1691,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1692,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1696,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1700,Chloramines,Outlier (clipping),2.456,3.195,< batas bawah whisker (3.1950)
 Train,1705,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1716,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1717,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1720,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1727,Hardness,Outlier (clipping),279.2324,274.8284,> batas atas whisker (274.8284)
 Train,1727,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1730,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1732,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -983,12 +777,8 @@ Train,1733,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median dat
 Train,1735,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1735,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1744,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1745,Hardness,Outlier (clipping),107.3833,119.0282,< batas bawah whisker (119.0282)
-Train,1745,Sulfate,Outlier (clipping),460.1071,440.6355,> batas atas whisker (440.6355)
 Train,1747,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1748,Solids,Outlier (clipping),49125.3601,44376.1874,> batas atas whisker (44376.1874)
 Train,1748,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1749,Hardness,Outlier (clipping),275.8865,274.8284,> batas atas whisker (274.8284)
 Train,1749,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1753,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1758,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
@@ -999,11 +789,8 @@ Train,1766,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median dat
 Train,1766,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1774,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1774,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Train,1775,Sulfate,Outlier (clipping),458.4411,440.6355,> batas atas whisker (440.6355)
-Train,1779,Hardness,Outlier (clipping),277.1169,274.8284,> batas atas whisker (274.8284)
 Train,1780,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,1782,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1786,Solids,Outlier (clipping),50279.2624,44376.1874,> batas atas whisker (44376.1874)
 Train,1787,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1791,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1797,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -1014,14 +801,10 @@ Train,1807,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median dat
 Train,1807,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,1810,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1816,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1817,Hardness,Outlier (clipping),116.7251,119.0282,< batas bawah whisker (119.0282)
-Train,1817,Solids,Outlier (clipping),45041.1491,44376.1874,> batas atas whisker (44376.1874)
 Train,1817,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1819,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1821,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,1823,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1829,Organic_carbon,Outlier (clipping),23.3177,23.108,> batas atas whisker (23.1080)
-Train,1831,Hardness,Outlier (clipping),113.5047,119.0282,< batas bawah whisker (119.0282)
 Train,1834,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1839,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1840,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -1033,16 +816,12 @@ Train,1851,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi med
 Train,1856,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1858,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1859,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1862,Sulfate,Outlier (clipping),207.8905,229.5756,< batas bawah whisker (229.5756)
 Train,1863,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1864,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1865,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1867,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,1870,Chloramines,Outlier (clipping),2.6213,3.195,< batas bawah whisker (3.1950)
-Train,1870,Hardness,Outlier (clipping),110.8658,119.0282,< batas bawah whisker (119.0282)
 Train,1877,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1877,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1878,Trihalomethanes,Outlier (clipping),110.4311,108.8496,> batas atas whisker (108.8496)
 Train,1879,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1882,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1882,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -1050,7 +829,6 @@ Train,1884,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median dat
 Train,1886,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,1887,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1893,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1894,Turbidity,Outlier (clipping),1.4922,1.8997,< batas bawah whisker (1.8997)
 Train,1896,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1900,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1906,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -1066,9 +844,7 @@ Train,1946,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median dat
 Train,1948,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1952,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1956,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1957,Solids,Outlier (clipping),49009.9247,44376.1874,> batas atas whisker (44376.1874)
 Train,1963,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1964,Trihalomethanes,Outlier (clipping),113.0489,108.8496,> batas atas whisker (108.8496)
 Train,1969,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1969,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1970,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
@@ -1076,16 +852,12 @@ Train,1972,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median dat
 Train,1980,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1983,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,1985,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1986,Solids,Outlier (clipping),47022.7458,44376.1874,> batas atas whisker (44376.1874)
 Train,1990,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,1991,Hardness,Outlier (clipping),278.3404,274.8284,> batas atas whisker (274.8284)
 Train,1998,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,1999,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2007,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2009,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,2011,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2014,Hardness,Outlier (clipping),281.5942,274.8284,> batas atas whisker (274.8284)
-Train,2014,Solids,Outlier (clipping),47852.8889,44376.1874,> batas atas whisker (44376.1874)
 Train,2015,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2016,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,2020,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -1097,7 +869,6 @@ Train,2036,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median dat
 Train,2036,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,2037,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2042,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,2046,Hardness,Outlier (clipping),108.9166,119.0282,< batas bawah whisker (119.0282)
 Train,2046,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2047,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2050,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -1121,28 +892,21 @@ Train,2092,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median dat
 Train,2094,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2095,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2095,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,2098,ph,Outlier (clipping),11.5688,10.9331,> batas atas whisker (10.9331)
 Train,2100,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2101,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2101,Trihalomethanes,Outlier (clipping),112.061,108.8496,> batas atas whisker (108.8496)
 Train,2103,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2106,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2111,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,2112,Chloramines,Outlier (clipping),11.2644,11.0,> batas atas whisker (11.0000)
 Train,2122,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2130,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2131,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,2136,Conductivity,Outlier (clipping),708.2264,657.5704,> batas atas whisker (657.5704)
 Train,2137,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,2140,Chloramines,Outlier (clipping),11.24,11.0,> batas atas whisker (11.0000)
-Train,2140,Organic_carbon,Outlier (clipping),4.9029,5.512,< batas bawah whisker (5.5120)
 Train,2140,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2144,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2152,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2153,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2154,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2154,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,2158,Sulfate,Outlier (clipping),447.418,440.6355,> batas atas whisker (440.6355)
 Train,2161,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2168,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2170,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -1152,7 +916,6 @@ Train,2178,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2181,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2186,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2188,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,2191,ph,Outlier (clipping),2.5581,3.1487,< batas bawah whisker (3.1487)
 Train,2194,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2195,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2195,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -1160,13 +923,8 @@ Train,2197,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2201,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2203,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2203,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Train,2206,Sulfate,Outlier (clipping),205.9351,229.5756,< batas bawah whisker (229.5756)
-Train,2208,Chloramines,Outlier (clipping),2.4586,3.195,< batas bawah whisker (3.1950)
 Train,2209,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,2214,Chloramines,Outlier (clipping),2.7857,3.195,< batas bawah whisker (3.1950)
-Train,2214,Hardness,Outlier (clipping),278.0364,274.8284,> batas atas whisker (274.8284)
 Train,2219,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2226,Organic_carbon,Outlier (clipping),4.4668,5.512,< batas bawah whisker (5.5120)
 Train,2227,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2227,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2229,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -1176,22 +934,18 @@ Train,2233,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi med
 Train,2234,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2235,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2237,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2238,Organic_carbon,Outlier (clipping),27.0067,23.108,> batas atas whisker (23.1080)
 Train,2242,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2243,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2244,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2246,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2249,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2251,Chloramines,Outlier (clipping),11.7539,11.0,> batas atas whisker (11.0000)
 Train,2251,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2257,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,2258,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2258,Trihalomethanes,Outlier (clipping),112.4122,108.8496,> batas atas whisker (108.8496)
 Train,2258,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2260,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2260,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,2262,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,2265,ph,Outlier (clipping),11.2354,10.9331,> batas atas whisker (10.9331)
 Train,2269,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,2271,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2273,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -1201,7 +955,6 @@ Train,2285,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2290,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,2290,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2291,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Train,2292,Hardness,Outlier (clipping),283.4096,274.8284,> batas atas whisker (274.8284)
 Train,2292,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2294,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2303,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -1209,80 +962,58 @@ Train,2303,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2307,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2308,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2310,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,2320,Sulfate,Outlier (clipping),481.0306,440.6355,> batas atas whisker (440.6355)
 Train,2322,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2325,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2328,Chloramines,Outlier (clipping),3.1174,3.195,< batas bawah whisker (3.1950)
 Train,2332,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2332,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2333,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2335,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2342,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Train,2348,Chloramines,Outlier (clipping),2.8558,3.195,< batas bawah whisker (3.1950)
 Train,2350,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,2354,Chloramines,Outlier (clipping),2.398,3.195,< batas bawah whisker (3.1950)
-Train,2355,Trihalomethanes,Outlier (clipping),18.0153,23.1366,< batas bawah whisker (23.1366)
 Train,2356,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2357,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2364,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,2366,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2366,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2370,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2372,Chloramines,Outlier (clipping),11.9943,11.0,> batas atas whisker (11.0000)
-Train,2378,Trihalomethanes,Outlier (clipping),124.0,108.8496,> batas atas whisker (108.8496)
-Train,2379,Turbidity,Outlier (clipping),6.2266,6.073,> batas atas whisker (6.0730)
 Train,2382,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2385,Hardness,Outlier (clipping),107.342,119.0282,< batas bawah whisker (119.0282)
 Train,2391,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2394,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2396,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,2397,Chloramines,Outlier (clipping),11.4485,11.0,> batas atas whisker (11.0000)
 Train,2401,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2402,Hardness,Outlier (clipping),111.2464,119.0282,< batas bawah whisker (119.0282)
 Train,2402,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Train,2403,Chloramines,Outlier (clipping),1.9203,3.195,< batas bawah whisker (3.1950)
 Train,2404,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2408,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2412,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2414,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2425,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2426,Chloramines,Outlier (clipping),12.2464,11.0,> batas atas whisker (11.0000)
 Train,2427,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2432,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2435,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2439,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2446,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,2448,Chloramines,Outlier (clipping),12.2272,11.0,> batas atas whisker (11.0000)
-Train,2449,Chloramines,Outlier (clipping),11.9304,11.0,> batas atas whisker (11.0000)
-Train,2451,Chloramines,Outlier (clipping),2.3867,3.195,< batas bawah whisker (3.1950)
 Train,2451,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2455,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2455,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2456,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2464,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2469,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,2472,Chloramines,Outlier (clipping),2.1027,3.195,< batas bawah whisker (3.1950)
 Train,2472,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2479,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2480,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2480,ph,Outlier (clipping),11.0695,10.9331,> batas atas whisker (10.9331)
 Train,2487,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2487,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2488,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2492,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2493,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Train,2499,Solids,Outlier (clipping),49341.4213,44376.1874,> batas atas whisker (44376.1874)
 Train,2499,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,2500,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2500,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2502,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2503,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2510,Hardness,Outlier (clipping),278.0814,274.8284,> batas atas whisker (274.8284)
 Train,2511,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,2511,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,2513,Chloramines,Outlier (clipping),3.1248,3.195,< batas bawah whisker (3.1950)
 Train,2513,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2514,Hardness,Outlier (clipping),283.8959,274.8284,> batas atas whisker (274.8284)
 Train,2518,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2519,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2520,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -1293,12 +1024,9 @@ Train,2525,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2527,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,2528,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2536,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,2537,Chloramines,Outlier (clipping),2.7268,3.195,< batas bawah whisker (3.1950)
 Train,2554,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,2555,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2564,Chloramines,Outlier (clipping),11.2994,11.0,> batas atas whisker (11.0000)
 Train,2567,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2568,Chloramines,Outlier (clipping),2.6545,3.195,< batas bawah whisker (3.1950)
 Train,2569,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2572,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2573,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -1306,9 +1034,7 @@ Train,2575,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median dat
 Train,2576,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,2576,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2587,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2588,Chloramines,Outlier (clipping),3.0743,3.195,< batas bawah whisker (3.1950)
 Train,2588,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2588,ph,Outlier (clipping),11.2191,10.9331,> batas atas whisker (10.9331)
 Train,2589,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,2592,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2594,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -1317,13 +1043,10 @@ Train,2599,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median dat
 Train,2601,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2602,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2602,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,2603,Organic_carbon,Outlier (clipping),23.6677,23.108,> batas atas whisker (23.1080)
 Train,2603,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2604,Solids,Outlier (clipping),61227.196,44376.1874,> batas atas whisker (44376.1874)
 Train,2604,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2606,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2607,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2608,Hardness,Outlier (clipping),116.3383,119.0282,< batas bawah whisker (119.0282)
 Train,2609,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2612,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2613,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -1334,13 +1057,9 @@ Train,2627,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median dat
 Train,2629,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2629,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2631,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2632,Hardness,Outlier (clipping),276.6998,274.8284,> batas atas whisker (274.8284)
-Train,2634,Hardness,Outlier (clipping),286.568,274.8284,> batas atas whisker (274.8284)
 Train,2635,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,2645,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2648,Hardness,Outlier (clipping),298.0987,274.8284,> batas atas whisker (274.8284)
 Train,2648,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2648,ph,Outlier (clipping),11.9077,10.9331,> batas atas whisker (10.9331)
 Train,2651,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2654,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2658,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -1348,29 +1067,22 @@ Train,2659,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median dat
 Train,2661,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2665,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2670,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,2671,Hardness,Outlier (clipping),278.2318,274.8284,> batas atas whisker (274.8284)
-Train,2679,Chloramines,Outlier (clipping),2.5623,3.195,< batas bawah whisker (3.1950)
 Train,2679,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2680,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2692,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2695,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,2695,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,2696,Chloramines,Outlier (clipping),12.6534,11.0,> batas atas whisker (11.0000)
 Train,2697,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2698,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2700,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2701,Chloramines,Outlier (clipping),11.996,11.0,> batas atas whisker (11.0000)
 Train,2701,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,2705,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2709,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2711,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2711,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2713,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Train,2717,Hardness,Outlier (clipping),111.4786,119.0282,< batas bawah whisker (119.0282)
 Train,2720,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2726,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2726,Turbidity,Outlier (clipping),1.6415,1.8997,< batas bawah whisker (1.8997)
-Train,2728,Sulfate,Outlier (clipping),450.9145,440.6355,> batas atas whisker (440.6355)
 Train,2731,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2732,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2733,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -1383,17 +1095,13 @@ Train,2767,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median dat
 Train,2767,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2773,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2778,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2779,Hardness,Outlier (clipping),111.994,119.0282,< batas bawah whisker (119.0282)
 Train,2785,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2796,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2798,Chloramines,Outlier (clipping),3.016,3.195,< batas bawah whisker (3.1950)
-Train,2798,Turbidity,Outlier (clipping),1.8444,1.8997,< batas bawah whisker (1.8997)
 Train,2807,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2810,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2810,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2812,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2814,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2820,Hardness,Outlier (clipping),278.6194,274.8284,> batas atas whisker (274.8284)
 Train,2820,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,2822,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2824,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -1406,17 +1114,14 @@ Train,2847,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2848,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2852,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2854,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,2855,Sulfate,Outlier (clipping),446.724,440.6355,> batas atas whisker (440.6355)
 Train,2856,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2859,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2860,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2868,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2870,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2870,ph,Outlier (clipping),13.5412,10.9331,> batas atas whisker (10.9331)
 Train,2874,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2875,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2876,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2879,Hardness,Outlier (clipping),114.3715,119.0282,< batas bawah whisker (119.0282)
 Train,2884,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2888,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2890,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -1424,22 +1129,17 @@ Train,2891,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median dat
 Train,2894,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2900,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2900,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,2901,ph,Outlier (clipping),1.4318,3.1487,< batas bawah whisker (3.1487)
 Train,2903,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2903,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,2905,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2910,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2922,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2923,Turbidity,Outlier (clipping),6.4947,6.073,> batas atas whisker (6.0730)
-Train,2934,ph,Outlier (clipping),2.9252,3.1487,< batas bawah whisker (3.1487)
 Train,2935,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,2935,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2938,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2939,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2946,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2947,ph,Outlier (clipping),11.4967,10.9331,> batas atas whisker (10.9331)
 Train,2950,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,2951,Trihalomethanes,Outlier (clipping),14.3432,23.1366,< batas bawah whisker (23.1366)
 Train,2953,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2965,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2969,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -1451,21 +1151,16 @@ Train,2986,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median dat
 Train,2987,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,2991,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,2992,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Train,2995,Solids,Outlier (clipping),45148.8081,44376.1874,> batas atas whisker (44376.1874)
-Train,2995,ph,Outlier (clipping),3.1021,3.1487,< batas bawah whisker (3.1487)
 Train,3003,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3008,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3009,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,3012,Trihalomethanes,Outlier (clipping),111.1153,108.8496,> batas atas whisker (108.8496)
 Train,3015,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,3017,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3022,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,3022,ph,Outlier (clipping),11.6211,10.9331,> batas atas whisker (10.9331)
 Train,3024,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,3031,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3036,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3037,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,3037,Trihalomethanes,Outlier (clipping),0.738,23.1366,< batas bawah whisker (23.1366)
 Train,3041,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3041,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,3043,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -1474,7 +1169,6 @@ Train,3052,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median dat
 Train,3054,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3058,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3060,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Train,3064,Solids,Outlier (clipping),44982.7342,44376.1874,> batas atas whisker (44376.1874)
 Train,3064,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3064,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,3064,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -1485,18 +1179,14 @@ Train,3069,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,3075,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3078,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3080,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,3080,ph,Outlier (clipping),11.3905,10.9331,> batas atas whisker (10.9331)
 Train,3081,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,3082,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3088,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,3092,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,3093,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,3096,ph,Outlier (clipping),1.9854,3.1487,< batas bawah whisker (3.1487)
 Train,3100,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Train,3104,Trihalomethanes,Outlier (clipping),111.5954,108.8496,> batas atas whisker (108.8496)
 Train,3108,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,3109,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,3110,ph,Outlier (clipping),11.4497,10.9331,> batas atas whisker (10.9331)
 Train,3112,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3112,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,3113,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -1513,51 +1203,37 @@ Train,3154,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median dat
 Train,3155,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,3162,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3165,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,3171,Organic_carbon,Outlier (clipping),23.6043,23.108,> batas atas whisker (23.1080)
-Train,3175,Solids,Outlier (clipping),44539.7383,44376.1874,> batas atas whisker (44376.1874)
 Train,3176,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,3182,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,3186,Trihalomethanes,Outlier (clipping),114.0349,108.8496,> batas atas whisker (108.8496)
 Train,3187,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Train,3188,Hardness,Outlier (clipping),110.9036,119.0282,< batas bawah whisker (119.0282)
 Train,3188,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3189,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,3191,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,3192,Solids,Outlier (clipping),50166.5333,44376.1874,> batas atas whisker (44376.1874)
 Train,3192,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3197,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3199,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3215,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,3219,Hardness,Outlier (clipping),98.3679,119.0282,< batas bawah whisker (119.0282)
 Train,3219,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,3220,Hardness,Outlier (clipping),287.9755,274.8284,> batas atas whisker (274.8284)
-Train,3223,Hardness,Outlier (clipping),303.7026,274.8284,> batas atas whisker (274.8284)
 Train,3223,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3224,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3226,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3226,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,3228,Solids,Outlier (clipping),51731.8206,44376.1874,> batas atas whisker (44376.1874)
 Train,3228,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3231,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3231,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Train,3238,Solids,Outlier (clipping),48007.8681,44376.1874,> batas atas whisker (44376.1874)
 Train,3238,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3240,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3242,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,3246,Hardness,Outlier (clipping),277.0657,274.8284,> batas atas whisker (274.8284)
 Train,3260,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3261,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,3262,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3262,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Train,3268,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Train,3271,Hardness,Outlier (clipping),94.8125,119.0282,< batas bawah whisker (119.0282)
-Train,3271,ph,Outlier (clipping),11.491,10.9331,> batas atas whisker (10.9331)
 Train,3274,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3274,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Train,3276,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Train,3277,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,16,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Validasi,39,Hardness,Outlier (clipping),304.2359,274.8284,> batas atas whisker (274.8284)
 Validasi,39,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,52,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,66,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -1565,31 +1241,19 @@ Validasi,93,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data trai
 Validasi,105,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,121,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,121,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Validasi,121,Turbidity,Outlier (clipping),6.2048,6.073,> batas atas whisker (6.0730)
 Validasi,123,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,123,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Validasi,151,Hardness,Outlier (clipping),104.7524,119.0282,< batas bawah whisker (119.0282)
 Validasi,151,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,156,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,168,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,168,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Validasi,182,Hardness,Outlier (clipping),278.0563,274.8284,> batas atas whisker (274.8284)
-Validasi,188,Solids,Outlier (clipping),45222.5067,44376.1874,> batas atas whisker (44376.1874)
-Validasi,191,Hardness,Outlier (clipping),112.2995,119.0282,< batas bawah whisker (119.0282)
 Validasi,207,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,231,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,231,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,232,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,232,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Validasi,248,Hardness,Outlier (clipping),103.1736,119.0282,< batas bawah whisker (119.0282)
 Validasi,248,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Validasi,324,Chloramines,Outlier (clipping),11.0789,11.0,> batas atas whisker (11.0000)
-Validasi,337,Hardness,Outlier (clipping),94.0913,119.0282,< batas bawah whisker (119.0282)
-Validasi,352,Trihalomethanes,Outlier (clipping),112.6227,108.8496,> batas atas whisker (108.8496)
-Validasi,385,Hardness,Outlier (clipping),308.2538,274.8284,> batas atas whisker (274.8284)
 Validasi,385,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Validasi,410,Chloramines,Outlier (clipping),2.4844,3.195,< batas bawah whisker (3.1950)
-Validasi,518,Solids,Outlier (clipping),45510.5843,44376.1874,> batas atas whisker (44376.1874)
 Validasi,541,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,554,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,569,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -1599,23 +1263,18 @@ Validasi,621,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median d
 Validasi,631,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,636,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,638,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Validasi,650,Solids,Outlier (clipping),44612.7514,44376.1874,> batas atas whisker (44376.1874)
 Validasi,666,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,666,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,717,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Validasi,740,Chloramines,Outlier (clipping),11.5236,11.0,> batas atas whisker (11.0000)
 Validasi,743,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Validasi,745,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,780,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Validasi,783,Sulfate,Outlier (clipping),445.9384,440.6355,> batas atas whisker (440.6355)
-Validasi,787,Organic_carbon,Outlier (clipping),2.2,5.512,< batas bawah whisker (5.5120)
 Validasi,789,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,792,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,813,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,813,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,831,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,834,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Validasi,878,Organic_carbon,Outlier (clipping),4.9669,5.512,< batas bawah whisker (5.5120)
 Validasi,902,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,908,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,914,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
@@ -1625,11 +1284,9 @@ Validasi,969,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median d
 Validasi,1009,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,1024,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,1072,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Validasi,1079,Solids,Outlier (clipping),48410.471,44376.1874,> batas atas whisker (44376.1874)
 Validasi,1079,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Validasi,1087,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,1093,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Validasi,1101,Chloramines,Outlier (clipping),3.1812,3.195,< batas bawah whisker (3.1950)
 Validasi,1105,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,1129,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,1132,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
@@ -1654,9 +1311,6 @@ Validasi,1313,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median 
 Validasi,1315,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Validasi,1315,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,1335,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Validasi,1345,Solids,Outlier (clipping),48204.1722,44376.1874,> batas atas whisker (44376.1874)
-Validasi,1345,ph,Outlier (clipping),2.5692,3.1487,< batas bawah whisker (3.1487)
-Validasi,1362,Trihalomethanes,Outlier (clipping),16.2915,23.1366,< batas bawah whisker (23.1366)
 Validasi,1378,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,1438,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,1462,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -1666,29 +1320,20 @@ Validasi,1577,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median 
 Validasi,1577,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,1590,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,1615,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Validasi,1632,Trihalomethanes,Outlier (clipping),17.5278,23.1366,< batas bawah whisker (23.1366)
-Validasi,1644,Sulfate,Outlier (clipping),449.2677,440.6355,> batas atas whisker (440.6355)
 Validasi,1644,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,1645,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,1650,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,1650,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,1701,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Validasi,1701,Trihalomethanes,Outlier (clipping),22.7497,23.1366,< batas bawah whisker (23.1366)
 Validasi,1723,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Validasi,1728,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,1737,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,1771,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Validasi,1778,Chloramines,Outlier (clipping),3.1396,3.195,< batas bawah whisker (3.1950)
 Validasi,1785,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,1789,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
-Validasi,1792,Hardness,Outlier (clipping),275.6798,274.8284,> batas atas whisker (274.8284)
-Validasi,1800,Sulfate,Outlier (clipping),214.4608,229.5756,< batas bawah whisker (229.5756)
 Validasi,1804,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,1813,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Validasi,1828,Hardness,Outlier (clipping),275.7467,274.8284,> batas atas whisker (274.8284)
 Validasi,1857,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Validasi,1860,Hardness,Outlier (clipping),115.393,119.0282,< batas bawah whisker (119.0282)
-Validasi,1860,Solids,Outlier (clipping),46077.3585,44376.1874,> batas atas whisker (44376.1874)
 Validasi,1860,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,1869,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,1885,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
@@ -1703,7 +1348,6 @@ Validasi,2034,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median 
 Validasi,2049,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,2056,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,2062,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Validasi,2077,ph,Outlier (clipping),14.0,10.9331,> batas atas whisker (10.9331)
 Validasi,2079,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,2113,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,2134,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -1714,22 +1358,14 @@ Validasi,2215,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median 
 Validasi,2253,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,2267,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,2287,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Validasi,2304,Chloramines,Outlier (clipping),0.352,3.195,< batas bawah whisker (3.1950)
 Validasi,2304,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,2305,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Validasi,2317,Conductivity,Outlier (clipping),201.6197,210.3192,< batas bawah whisker (210.3192)
-Validasi,2338,Chloramines,Outlier (clipping),12.6269,11.0,> batas atas whisker (11.0000)
 Validasi,2344,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Validasi,2345,Hardness,Outlier (clipping),100.8065,119.0282,< batas bawah whisker (119.0282)
-Validasi,2345,ph,Outlier (clipping),2.5381,3.1487,< batas bawah whisker (3.1487)
 Validasi,2388,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,2392,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,2393,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Validasi,2416,Organic_carbon,Outlier (clipping),5.1967,5.512,< batas bawah whisker (5.5120)
 Validasi,2457,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,2475,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Validasi,2475,ph,Outlier (clipping),2.9455,3.1487,< batas bawah whisker (3.1487)
-Validasi,2477,Solids,Outlier (clipping),44499.7287,44376.1874,> batas atas whisker (44376.1874)
 Validasi,2491,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,2512,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,2529,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -1744,39 +1380,27 @@ Validasi,2642,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median 
 Validasi,2643,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,2643,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,2667,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Validasi,2682,Organic_carbon,Outlier (clipping),5.1594,5.512,< batas bawah whisker (5.5120)
-Validasi,2682,Solids,Outlier (clipping),48175.8521,44376.1874,> batas atas whisker (44376.1874)
-Validasi,2683,ph,Outlier (clipping),2.3768,3.1487,< batas bawah whisker (3.1487)
 Validasi,2685,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,2693,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Validasi,2716,Chloramines,Outlier (clipping),2.6484,3.195,< batas bawah whisker (3.1950)
 Validasi,2734,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,2738,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,2752,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,2753,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,2758,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Validasi,2760,Solids,Outlier (clipping),47591.2832,44376.1874,> batas atas whisker (44376.1874)
 Validasi,2760,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,2760,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Validasi,2781,Sulfate,Outlier (clipping),227.6656,229.5756,< batas bawah whisker (229.5756)
 Validasi,2789,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Validasi,2794,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,2794,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Validasi,2813,Hardness,Outlier (clipping),114.7335,119.0282,< batas bawah whisker (119.0282)
-Validasi,2813,Sulfate,Outlier (clipping),441.8268,440.6355,> batas atas whisker (440.6355)
 Validasi,2813,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,2818,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Validasi,2849,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Validasi,2863,Hardness,Outlier (clipping),317.3381,274.8284,> batas atas whisker (274.8284)
 Validasi,2872,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,2878,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Validasi,2878,ph,Outlier (clipping),10.9475,10.9331,> batas atas whisker (10.9331)
 Validasi,2892,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Validasi,2893,Solids,Outlier (clipping),45050.0023,44376.1874,> batas atas whisker (44376.1874)
 Validasi,2911,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,2916,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Validasi,2916,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Validasi,2927,ph,Outlier (clipping),11.5632,10.9331,> batas atas whisker (10.9331)
 Validasi,2949,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,2954,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Validasi,2954,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
@@ -1787,34 +1411,25 @@ Validasi,3000,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median 
 Validasi,3004,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,3007,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,3010,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Validasi,3016,Solids,Outlier (clipping),49456.5871,44376.1874,> batas atas whisker (44376.1874)
 Validasi,3016,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Validasi,3016,ph,Outlier (clipping),0.0,3.1487,< batas bawah whisker (3.1487)
 Validasi,3020,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Validasi,3044,Turbidity,Outlier (clipping),1.45,1.8997,< batas bawah whisker (1.8997)
 Validasi,3061,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,3066,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,3066,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,3067,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,3071,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,3089,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Validasi,3090,ph,Outlier (clipping),2.1285,3.1487,< batas bawah whisker (3.1487)
 Validasi,3103,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,3125,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,3125,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
 Validasi,3127,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Validasi,3142,Organic_carbon,Outlier (clipping),5.4266,5.512,< batas bawah whisker (5.5120)
 Validasi,3142,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Validasi,3142,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Validasi,3152,Solids,Outlier (clipping),56320.587,44376.1874,> batas atas whisker (44376.1874)
 Validasi,3152,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,3168,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Validasi,3168,Turbidity,Outlier (clipping),1.8013,1.8997,< batas bawah whisker (1.8997)
 Validasi,3170,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,3190,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
 Validasi,3221,Trihalomethanes,Imputasi (missing value),,66.5422,Kosong -> diisi median data train
 Validasi,3225,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
-Validasi,3232,Hardness,Outlier (clipping),114.8076,119.0282,< batas bawah whisker (119.0282)
 Validasi,3233,ph,Imputasi (missing value),,7.0317,Kosong -> diisi median data train
-Validasi,3273,Solids,Outlier (clipping),47580.9916,44376.1874,> batas atas whisker (44376.1874)
 Validasi,3275,Sulfate,Imputasi (missing value),,333.0766,Kosong -> diisi median data train
