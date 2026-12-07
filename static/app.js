@@ -399,7 +399,7 @@ function renderExperimentCharts(expId) {
 
   // Confusion Matrix
   const cm = exp.test_metrics.confusion_matrix;
-  document.getElementById("cmModelTitle").textContent = `${exp.name} • Total 492 data uji`;
+  document.getElementById("cmModelTitle").textContent = `${exp.name} • Total ${cm.tn + cm.fp + cm.fn + cm.tp} data uji`;
   document.getElementById("cmTN").textContent = cm.tn;
   document.getElementById("cmFP").textContent = cm.fp;
   document.getElementById("cmFN").textContent = cm.fn;
@@ -446,14 +446,23 @@ function renderEdaTab() {
     )
     .join("");
 
+  const fmt = (v) => Number(v).toLocaleString("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   document.getElementById("outlierTableBody").innerHTML = prep.outliers
     .map(
       (r) => `
       <tr>
-        <td class="py-2 font-medium text-slate-800">${r.feature}</td>
-        <td class="py-2 font-mono">${Number(r.batas_bawah).toFixed(2)}</td>
-        <td class="py-2 font-mono">${Number(r.batas_atas).toFixed(2)}</td>
-        <td class="py-2 font-mono text-sky-700 font-semibold">${r.outlier_train}</td>
+        <td class="py-2 pr-3 font-medium text-slate-800">${r.feature}</td>
+        <td class="py-2 pr-3 font-mono">${fmt(r.Q1)}</td>
+        <td class="py-2 pr-3 font-mono">${fmt(r.Q3)}</td>
+        <td class="py-2 pr-3 font-mono">${fmt(r.IQR)}</td>
+        <td class="py-2 pr-3 font-mono ${Number(r.pagar_bawah) < 0 ? "text-rose-600" : "text-slate-500"}">${fmt(r.pagar_bawah)}</td>
+        <td class="py-2 pr-3 font-mono text-slate-500">${fmt(r.pagar_atas)}</td>
+        <td class="py-2 pr-3 font-mono text-sky-700 font-semibold">${fmt(r.batas_bawah)}</td>
+        <td class="py-2 pr-3 font-mono text-sky-700 font-semibold">${fmt(r.batas_atas)}</td>
+        <td class="py-2 pr-3 font-mono text-slate-500">${fmt(r.data_min)}</td>
+        <td class="py-2 pr-3 font-mono text-slate-500">${fmt(r.data_max)}</td>
+        <td class="py-2 pr-3 font-mono">${Number(r.outlier_bawah)} / ${Number(r.outlier_atas)}</td>
+        <td class="py-2 font-mono font-semibold">${Number(r.outlier_train)} (${Number(r.persen_outlier).toFixed(2)}%)</td>
       </tr>
     `
     )

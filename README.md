@@ -11,28 +11,58 @@ Aplikasi web Data Sains untuk **klasifikasi biner kelayakan air minum** (*Water 
    - Otomatis menerapkan pipeline preprocessing yang identik dengan data training (imputasi median → IQR outlier clipping → `StandardScaler`).
    - Dilengkapi 4 tombol sampel uji cepat dari `test.csv`, bar probabilitas, grafik kontribusi/sensitivitas lokal BPNN, dan cek status terhadap standar WHO.
 2. **Arsitektur & 4 Eksperimen BPNN**
-   - Diagram arsitektur jaringan terbaik (`9 → 64 → 32 → 16 → 1 Sigmoid`).
+   - Diagram arsitektur jaringan terbaik (`9 → 48 → 24 → 1 Sigmoid`, aktivasi Tanh).
    - Tabel perbandingan 4 skenario eksperimen (Accuracy, Precision, Recall, F1-Score, ROC-AUC).
    - Kurva Loss & Akurasi per epoch interaktif dan Confusion Matrix pada data uji.
 3. **Eksplorasi Data & Preprocessing**
-   - Statistik pembagian data (70% Training / 15% Validation / 15% Testing), visualisasi distribusi target, korelasi, boxplot, serta laporan missing value dan outlier.
+   - Statistik pembagian data (70% Training / 15% Validation / 15% Testing), visualisasi distribusi target, korelasi, boxplot sebelum & sesudah penanganan outlier, serta laporan missing value dan outlier lengkap (Q1, Q3, IQR, pagar, batas).
 4. **Referensi Fitur & Jurnal Open Access**
    - Rujukan ilmiah dan baku mutu publik (WHO IRIS, US EPA, MDPI, PMC) yang dapat diakses bebas tanpa login institusi.
 
 ---
 
+## Preprocessing
+
+Dijalankan oleh `preprocessing.py` dari data mentah `data/water_potability.csv`. Semua parameter (median, batas outlier, scaler) dihitung **hanya dari data training** untuk mencegah data leakage.
+
+1. Cek duplikat (0) dan missing value (`ph` 491, `Sulfate` 781, `Trihalomethanes` 162).
+2. Split stratified 70% / 15% / 15% (`random_state=42`) → 2.293 train / 491 val / 492 test.
+3. Deteksi outlier metode IQR pada data training **asli (sebelum imputasi)**:
+   - IQR = Q3 − Q1; pagar bawah = Q1 − 1,5×IQR; pagar atas = Q3 + 1,5×IQR
+   - **Batas bawah = nilai data terkecil yang ≥ pagar bawah**; **batas atas = nilai data terbesar yang ≤ pagar atas** (whisker boxplot)
+   - Data di luar batas dianggap outlier.
+4. Imputasi missing value dengan median data training.
+5. Clipping outlier ke batas bawah/atas.
+6. Standardisasi z-score (`StandardScaler` di-fit pada data training).
+
+| Fitur | Q1 | Q3 | IQR | Pagar Bawah | Pagar Atas | Batas Bawah | Batas Atas | Outlier (bawah/atas) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ph | 6,10 | 8,08 | 1,99 | 3,12 | 11,06 | 3,15 | 10,93 | 10 / 20 |
+| Hardness | 177,21 | 216,55 | 39,34 | 118,21 | 275,56 | 119,03 | 274,83 | 28 / 34 |
+| Solids | 15.379,91 | 27.025,21 | 11.645,29 | −2.088,03 | 44.493,15 | 320,94 | 44.376,19 | 0 / 34 |
+| Chloramines | 6,11 | 8,10 | 1,99 | 3,13 | 11,08 | 3,19 | 11,00 | 24 / 25 |
+| Sulfate | 307,66 | 361,05 | 53,39 | 227,58 | 441,13 | 229,58 | 440,64 | 16 / 12 |
+| Conductivity | 367,04 | 485,10 | 118,05 | 189,96 | 662,18 | 210,32 | 657,57 | 1 / 4 |
+| Organic_carbon | 12,07 | 16,48 | 4,42 | 5,44 | 23,11 | 5,51 | 23,11 | 7 / 12 |
+| Trihalomethanes | 55,51 | 77,12 | 21,62 | 23,08 | 109,55 | 23,14 | 108,85 | 11 / 12 |
+| Turbidity | 3,44 | 4,49 | 1,06 | 1,85 | 6,08 | 1,90 | 6,07 | 7 / 4 |
+
+> Contoh: pagar bawah `Solids` bernilai negatif (−2.088,03), sehingga batas bawahnya adalah nilai `Solids` terkecil di data training, yaitu **320,94**. Artinya `Solids` tidak memiliki outlier bawah.
+
+---
+
 ## Ringkasan Hasil 4 Eksperimen BPNN
 
-Dataset: **Water Potability** (3.276 sampel; 2.292 train / 492 val / 492 test; 9 fitur numerik; target biner `Potability`).
+Dataset: **Water Potability** (3.276 sampel; 2.293 train / 491 val / 492 test; 9 fitur numerik; target biner `Potability`).
 
-| Eksperimen | Hidden Layer | Aktivasi | LR / Batch | Best Epoch | Val Acc | Val F1 | Val AUC | Test Acc | Test F1 | Test AUC |
-|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| Model 1 (Baseline 1-HL) | `16` | ReLU | 0.01 / 32 | 14 | 64.84% | 46.44% | 67.56% | 67.48% | 51.52% | 69.02% |
-| Model 2 (2-HL Balanced) | `32–16` | ReLU | 0.005 / 32 | 8 | 61.18% | 57.08% | 68.90% | 58.54% | 55.26% | 65.06% |
-| **Model 3 (3-HL Deep) ⭐** | **`64–32–16`** | **ReLU** | **0.001 / 32** | **43** | **65.65%** | **58.06%** | **70.53%** | **60.57%** | **52.68%** | **65.03%** |
-| Model 4 (2-HL Tanh) | `48–24` | Tanh | 0.003 / 16 | 36 | 65.24% | 53.91% | 69.79% | 61.79% | 50.53% | 65.65% |
+| Eksperimen | Hidden Layer | Aktivasi | LR / Batch | Best Epoch | Val Acc | Val F1 | Val AUC | Test Acc | Test Prec | Test Rec | Test F1 | Test AUC |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Model 1 (Baseline 1-HL) | `16` | ReLU | 0.01 / 32 | 11 | 66.80% | 43.60% | 66.99% | 67.68% | 64.35% | 38.54% | 48.21% | 70.05% |
+| Model 2 (2-HL Balanced) | `32–16` | ReLU | 0.005 / 32 | 5 | 56.82% | 51.60% | 63.11% | 59.55% | 48.56% | 61.46% | 54.25% | 65.78% |
+| Model 3 (3-HL Deep) | `64–32–16` | ReLU | 0.001 / 32 | 20 | 60.90% | 50.52% | 65.19% | 64.84% | 54.97% | 54.69% | 54.83% | 66.51% |
+| **Model 4 (2-HL Tanh) ⭐** | **`48–24`** | **Tanh** | **0.003 / 16** | **12** | **59.06%** | **52.26%** | **65.27%** | **61.99%** | **51.11%** | **59.90%** | **55.16%** | **66.76%** |
 
-> **Model 3 (3-HL Deep)** dipilih sebagai model terbaik berdasarkan skor gabungan Validation (50% ROC-AUC + 50% F1-Score) agar tetap seimbang pada dataset dengan distribusi kelas tidak seimbang (61% kelas `0` vs 39% kelas `1`).
+> **Model 4 (2-HL Tanh)** dipilih sebagai model terbaik berdasarkan skor gabungan Validation (50% ROC-AUC + 50% F1-Score) agar tetap seimbang pada dataset dengan distribusi kelas tidak seimbang (61% kelas `0` vs 39% kelas `1`). Model 1 memiliki akurasi tertinggi, tetapi recall kelas "Layak Minum"-nya rendah (38,54%) karena cenderung menebak kelas mayoritas.
 
 ---
 
@@ -41,9 +71,12 @@ Dataset: **Water Potability** (3.276 sampel; 2.292 train / 492 val / 492 test; 9
 ```text
 web_water_potability_bpnn/
 ├── app.py                   # Backend FastAPI (REST API + static file server)
+├── preprocessing.py         # Preprocessing data mentah (split, outlier IQR, imputasi, scaling)
 ├── bpnn.py                  # Implementasi Backpropagation Neural Network (NumPy)
 ├── train_bpnn.py            # Script pelatihan & evaluasi 4 eksperimen BPNN
 ├── requirements.txt         # Daftar dependensi Python
+├── data/
+│   └── water_potability.csv # Dataset mentah (Kaggle)
 ├── static/
 │   ├── index.html           # Antarmuka web (HTML + TailwindCSS)
 │   └── app.js               # Logika frontend & visualisasi Chart.js
@@ -54,10 +87,12 @@ web_water_potability_bpnn/
 │   ├── confusion_matrix.png
 │   └── experiment_comparison.png
 └── output_preprocessing/
-    ├── train.csv, val.csv, test.csv
+    ├── train_raw.csv, val_raw.csv, test_raw.csv        # data asli hasil split
+    ├── train_clean.csv, val_clean.csv, test_clean.csv  # sesudah imputasi & clipping (satuan asli)
+    ├── train.csv, val.csv, test.csv                    # siap model (z-score)
     ├── preprocessor.pkl
     ├── missing_value_sebelum.csv, outlier_report.csv
-    └── distribusi_target.png, korelasi.png, boxplot_sebelum.png
+    └── distribusi_target.png, korelasi.png, boxplot_sebelum.png, boxplot_sesudah.png
 ```
 
 ---
@@ -69,9 +104,10 @@ web_water_potability_bpnn/
 pip install -r requirements.txt
 ```
 
-### 2. (Opsional) Melatih Ulang 4 Eksperimen BPNN
-Model terbaik sudah tersedia di `model_artifacts/best_bpnn_model.pkl`, namun Anda dapat melatih ulang dengan:
+### 2. (Opsional) Preprocessing & Melatih Ulang 4 Eksperimen BPNN
+Hasil preprocessing dan model terbaik sudah tersedia, namun dapat dibuat ulang dengan:
 ```bash
+python preprocessing.py
 python train_bpnn.py
 ```
 

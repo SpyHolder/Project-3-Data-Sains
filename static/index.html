@@ -297,14 +297,18 @@
           <h3 class="font-bold text-slate-900 text-sm mb-3">Matriks Korelasi Fitur</h3>
           <img src="/preprocessing-assets/korelasi.png" alt="Korelasi Fitur" class="w-full rounded-lg border border-slate-100" />
         </div>
-        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-          <h3 class="font-bold text-slate-900 text-sm mb-3">Boxplot Sebelum Penanganan Outlier</h3>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="font-bold text-slate-900 text-sm mb-3">Boxplot Data Training Sebelum Penanganan Outlier</h3>
           <img src="/preprocessing-assets/boxplot_sebelum.png" alt="Boxplot Sebelum" class="w-full rounded-lg border border-slate-100" />
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="font-bold text-slate-900 text-sm mb-3">Boxplot Data Training Sesudah Imputasi &amp; Clipping</h3>
+          <img src="/preprocessing-assets/boxplot_sesudah.png" alt="Boxplot Sesudah" class="w-full rounded-lg border border-slate-100" />
         </div>
       </div>
 
       <!-- Laporan Missing Value & Outlier -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 gap-6">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
           <h3 class="font-bold text-slate-900 text-sm mb-1">Laporan Missing Value (Sebelum Imputasi Median)</h3>
           <p class="text-xs text-slate-500 mb-3">Sumber: <code>output_preprocessing/missing_value_sebelum.csv</code></p>
@@ -323,16 +327,29 @@
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-          <h3 class="font-bold text-slate-900 text-sm mb-1">Laporan Outlier (Metode IQR Clipping)</h3>
+          <h3 class="font-bold text-slate-900 text-sm mb-1">Laporan Outlier Metode IQR (Data Training Asli, Sebelum Imputasi)</h3>
           <p class="text-xs text-slate-500 mb-3">Sumber: <code>output_preprocessing/outlier_report.csv</code></p>
+          <div class="rounded-xl bg-sky-50 border border-sky-200 p-3 text-xs text-sky-900 mb-4 leading-relaxed">
+            <strong>Cara hitung:</strong> IQR = Q3 &minus; Q1 &bull; Pagar bawah = Q1 &minus; 1,5&times;IQR &bull; Pagar atas = Q3 + 1,5&times;IQR<br/>
+            <strong>Batas bawah</strong> = nilai data terkecil yang &ge; pagar bawah &bull; <strong>Batas atas</strong> = nilai data terbesar yang &le; pagar atas (whisker boxplot).<br/>
+            Data di luar batas = outlier, lalu di-<em>clipping</em> ke batas tersebut. Semua parameter dihitung hanya dari data training (tanpa data leakage).
+          </div>
           <div class="overflow-x-auto">
             <table class="w-full text-xs">
               <thead>
                 <tr class="text-left text-slate-500 border-b border-slate-200">
-                  <th class="py-2">Fitur</th>
-                  <th class="py-2">Batas Bawah</th>
-                  <th class="py-2">Batas Atas</th>
-                  <th class="py-2">Outlier Train</th>
+                  <th class="py-2 pr-3">Fitur</th>
+                  <th class="py-2 pr-3">Q1</th>
+                  <th class="py-2 pr-3">Q3</th>
+                  <th class="py-2 pr-3">IQR</th>
+                  <th class="py-2 pr-3">Pagar Bawah</th>
+                  <th class="py-2 pr-3">Pagar Atas</th>
+                  <th class="py-2 pr-3 text-sky-700">Batas Bawah</th>
+                  <th class="py-2 pr-3 text-sky-700">Batas Atas</th>
+                  <th class="py-2 pr-3">Min Data</th>
+                  <th class="py-2 pr-3">Max Data</th>
+                  <th class="py-2 pr-3">Outlier (Bawah / Atas)</th>
+                  <th class="py-2">Total (%)</th>
                 </tr>
               </thead>
               <tbody id="outlierTableBody" class="divide-y divide-slate-100"></tbody>

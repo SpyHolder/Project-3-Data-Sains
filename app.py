@@ -291,14 +291,16 @@ def get_model_info():
 
     missing_df = pd.read_csv(os.path.join(PREP_DIR, "missing_value_sebelum.csv"), index_col=0)
     outlier_df = pd.read_csv(os.path.join(PREP_DIR, "outlier_report.csv"), index_col=0)
+    outlier_df.index.name = "feature"
+    missing_df.index.name = "feature"
 
     return {
         "model_summary": experiment_results,
         "features": features_info,
         "open_access_references": OPEN_ACCESS_REFERENCES,
         "preprocessing_report": {
-            "missing_values": missing_df.reset_index().rename(columns={"index": "feature"}).to_dict(orient="records"),
-            "outliers": outlier_df.reset_index().rename(columns={"index": "feature"}).to_dict(orient="records"),
+            "missing_values": missing_df.reset_index().to_dict(orient="records"),
+            "outliers": outlier_df.round(4).reset_index().to_dict(orient="records"),
         },
     }
 
