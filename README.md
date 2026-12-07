@@ -92,18 +92,22 @@ web_water_potability_bpnn/
 │   ├── index.html           # Antarmuka web (HTML + TailwindCSS)
 │   └── app.js               # Logika frontend & visualisasi Chart.js
 ├── model_artifacts/
-│   ├── best_bpnn_model.pkl
+│   ├── best_bpnn_retained.pkl   # Model terbaik Skenario A (Outlier Dipertahankan)
+│   ├── best_bpnn_dropped.pkl    # Model terbaik Skenario B (Outlier Dihapus Train)
 │   ├── experiment_results.json
 │   ├── training_curves.png
 │   ├── confusion_matrix.png
-│   └── experiment_comparison.png
+│   ├── experiment_comparison.png
+│   └── scenario_comparison.png
 └── output_preprocessing/
-    ├── train_raw.csv, val_raw.csv, test_raw.csv        # data asli hasil split
-    ├── train_clean.csv, val_clean.csv, test_clean.csv  # sesudah imputasi & clipping (satuan asli)
-    ├── train.csv, val.csv, test.csv                    # siap model (z-score)
-    ├── preprocessor.pkl
+    ├── train_raw.csv, val_raw.csv, test_raw.csv            # data asli hasil split
+    ├── train_clean.csv, val_clean.csv, test_clean.csv      # Skenario A satuan asli
+    ├── train.csv, val.csv, test.csv                        # Skenario A z-score
+    ├── train_drop_clean.csv, train_drop.csv, val_drop.csv, test_drop.csv  # Skenario B
+    ├── preprocessor.pkl, preprocessor_drop.pkl
     ├── missing_value_sebelum.csv, outlier_report.csv
-    └── distribusi_target.png, korelasi.png, boxplot_sebelum.png, boxplot_sesudah.png
+    ├── log_perubahan_nilai.csv, ringkasan_*.csv, rincian_per_split.csv, statistik_sebelum_sesudah.csv
+    └── distribusi_target.png, korelasi.png, boxplot_sebelum.png, boxplot_sesudah.png, boxplot_sesudah_hapus.png
 ```
 
 ---

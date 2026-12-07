@@ -1,4 +1,0 @@
-split,baris_awal,baris_skenario_A,baris_skenario_B,baris_ber_outlier,missing_sebelum,missing_sesudah,sel_diimputasi,kelas_0,kelas_1
-Train,2293,2293,2061,232,1009,0,1009,1398,895
-Validasi,491,491,491,56,200,0,200,300,191
-Test,492,492,492,55,225,0,225,300,192

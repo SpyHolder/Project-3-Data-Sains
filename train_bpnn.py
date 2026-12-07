@@ -337,7 +337,6 @@ def main():
     )
 
     # Simpan model terbaik untuk kedua skenario
-    joblib.dump(best_model_a, os.path.join(OUTPUT_DIR, "best_bpnn_model.pkl"))
     joblib.dump(best_model_a, os.path.join(OUTPUT_DIR, "best_bpnn_retained.pkl"))
     joblib.dump(best_model_b, os.path.join(OUTPUT_DIR, "best_bpnn_dropped.pkl"))
 
